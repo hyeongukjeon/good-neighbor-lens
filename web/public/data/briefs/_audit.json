@@ -1,0 +1,170 @@
+{
+ "brief": {
+  "headline": "The two Sangam sites (L05, E17) are the best neighbors; Yongsan L01 is the worst, and the gap comes from open, green frontage versus blank, equipment-heavy walls.",
+  "verdict": "mixed",
+  "summary": "Scores range from 38 (L01) to 74 (L05), with a median of 51. The two Sangam sites lead by a wide margin. They have the most windows or open lobbies, the most greenery, and little exposed equipment. L01 in Yongsan is last. Its frontage is 92% blank wall, it has almost no greenery, and equipment fills about a quarter of the frame. Most sites in the middle and bottom have blank-wall ratios of 0.83 or higher. Foot traffic does not separate good from poor sites: L01 has busy streets but a poor frontage. The two Sangam sites are also 81 m from housing, while L01 is 33 m away, so the sites with the weakest frontage are not always the ones farthest from homes.",
+  "findings": [
+   {
+    "text": "L05 scores highest (74). It has an open glass lobby and public space, 26% greenery, benches, and the second-highest street life (20.5 people per 100 m). Its blank-wall ratio on the DC frontage is 0.63, which is good for this set but still not low.",
+    "evidence_ids": [
+     "L05"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "E17 scores 72 and has the best frontage. It has the lowest blank-wall ratio (0.39) and the most greenery (32.5%). Its weak point is street life (6.3 people per 100 m on the frontage), so the street is pleasant but quiet.",
+    "evidence_ids": [
+     "E17"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "L01 scores lowest (38). Blank wall is 92% on the DC frontage, greenery is 6%, and exposed equipment takes about 27% of the frontage view. The street is busy (12.8 people per 100 m), and housing is only 33 m away, so many people walk past a closed, mechanical edge.",
+    "evidence_ids": [
+     "L01"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Blank walls are the common problem. Seven of the ten sites have blank-wall ratios above 0.83, with L19 (0.89) and L01 (0.92) worst. Only E17, L21 and L05 are below 0.65.",
+    "evidence_ids": [
+     "E17",
+     "L21",
+     "L05",
+     "L19",
+     "L01"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Low greenery marks the weakest sites. E25 (6.7%) and L01 (5.7%) are lowest, while the top three sites by score all have the most greenery or an open edge. E25 has the highest street life (40 people per 100 m) and the fewest fences, but it still scores only 43. A busy street does not make up for a bare facade.",
+    "evidence_ids": [
+     "E25",
+     "L01",
+     "E17",
+     "L05"
+    ],
+    "kind": "context"
+   }
+  ],
+  "caveats": "The sample is only 10 sites. The pedestrian counts come from short walk videos, and the sitting counts are very low. Street-view image counts per site are small (81 to 129 images). The score mixes several parts, so a site can rank well on one measure and poorly on another. The benchmarks used are international good practice, not Korean law. I pulled full detail only for L05, E17 and L01. The other sites are judged from the rankings alone."
+ },
+ "trace": [
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "score"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "blank_wall_ratio"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "greenery"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "ped_per_100m"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "fence_share"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "L05"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "E17"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "L01"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "The two Sangam sites (L05, E17) are the best neighbors; Yongsan L01 is the worst, and the gap comes from open, green frontage versus blank, equipment-heavy walls.",
+    "verdict": "mixed",
+    "summary": "Scores range from 38 (L01) to 74 (L05), with a median of 51. The two Sangam sites lead by a wide margin. They have the most windows or open lobbies, the most greenery, and little exposed equipment. L01 in Yongsan is last. Its frontage is 92% blank wall, it has almost no greenery, and equipment fills about a quarter of the frame. Most sites in the middle and bottom have blank-wall ratios of 0.83 or higher. Foot traffic does not separate good from poor sites: L01 has busy streets but a poor frontage. The two Sangam sites are also 81 m from housing, while L01 is 33 m away, so the sites with the weakest frontage are not always the ones farthest from homes.",
+    "findings": [
+     {
+      "text": "L05 scores highest (74). It has an open glass lobby and public space, 26% greenery, benches, and the second-highest street life (20.5 people per 100 m). Its blank-wall ratio on the DC frontage is 0.63, which is good for this set but still not low.",
+      "evidence_ids": [
+       "L05"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "E17 scores 72 and has the best frontage. It has the lowest blank-wall ratio (0.39) and the most greenery (32.5%). Its weak point is street life (6.3 people per 100 m on the frontage), so the street is pleasant but quiet.",
+      "evidence_ids": [
+       "E17"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "L01 scores lowest (38). Blank wall is 92% on the DC frontage, greenery is 6%, and exposed equipment takes about 27% of the frontage view. The street is busy (12.8 people per 100 m), and housing is only 33 m away, so many people walk past a closed, mechanical edge.",
+      "evidence_ids": [
+       "L01"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Blank walls are the common problem. Seven of the ten sites have blank-wall ratios above 0.83, with L19 (0.89) and L01 (0.92) worst. Only E17, L21 and L05 are below 0.65.",
+      "evidence_ids": [
+       "E17",
+       "L21",
+       "L05",
+       "L19",
+       "L01"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Low greenery marks the weakest sites. E25 (6.7%) and L01 (5.7%) are lowest, while the top three sites by score all have the most greenery or an open edge. E25 has the highest street life (40 people per 100 m) and the fewest fences, but it still scores only 43. A busy street does not make up for a bare facade.",
+      "evidence_ids": [
+       "E25",
+       "L01",
+       "E17",
+       "L05"
+      ],
+      "kind": "context"
+     }
+    ],
+    "caveats": "The sample is only 10 sites. The pedestrian counts come from short walk videos, and the sitting counts are very low. Street-view image counts per site are small (81 to 129 images). The score mixes several parts, so a site can rank well on one measure and poorly on another. The benchmarks used are international good practice, not Korean law. I pulled full detail only for L05, E17 and L01. The other sites are judged from the rankings alone."
+   }
+  }
+ ],
+ "usage": {
+  "input": 8126,
+  "output": 1599
+ },
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:49:27+00:00"
+}

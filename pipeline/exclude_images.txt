@@ -1,0 +1,24 @@
+# one image id per line (e.g. IMG_0315 or L19/IMG_0315); these are never published
+L21/IMG_2057  # entrance / garage / guard post close-up
+L21/IMG_2058  # entrance / garage / guard post close-up
+L21/IMG_2074  # entrance / garage / guard post close-up
+L21/IMG_2072  # entrance / garage / guard post close-up
+L21/IMG_2086_f0001  # entrance / garage / guard post close-up
+L21/IMG_2086_f0018  # entrance / garage / guard post close-up
+L05/IMG_2529  # interior / access control / screenshot
+L05/IMG_2543  # interior / access control / screenshot
+L05/IMG_2545  # interior / access control / screenshot
+L05/IMG_2540  # interior / access control / screenshot
+L05/IMG_2546  # interior / access control / screenshot
+L05/IMG_2539  # interior / access control / screenshot
+L05/IMG_2541  # interior / access control / screenshot
+L05/IMG_2553  # interior / access control / screenshot
+E21/IMG_2349  # vehicle entrance / barrier
+E21/IMG_2350  # vehicle entrance / barrier
+E21/IMG_2351  # vehicle entrance / barrier
+L02/IMG_2278  # CCTV close-up
+L01/IMG_2162  # main entrance / gate close-up
+L01/IMG_2157  # main entrance / gate close-up
+L01/IMG_2156  # main entrance / gate close-up
+E28/IMG_2575  # lobby interior / guard booth
+E28/IMG_2578_f0010  # lobby interior / guard booth

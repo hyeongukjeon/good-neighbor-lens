@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f7d7b"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#d9dedb;stroke-width:1.5}
+      .t{font-size:16px;font-weight:700;fill:#142321}
+      .s{font-size:13px;fill:#4d5b59}
+      .k{font-size:11px;font-weight:700;letter-spacing:.08em;fill:#6f7d7b}
+      .l{stroke:#9aa6a4;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="520" fill="#f5f4ef"/>
+  <text x="40" y="44" class="k">INPUTS</text>
+  <text x="330" y="44" class="k">PERCEPTION (LOCAL GPU, PRIVATE)</text>
+  <text x="700" y="44" class="k">REASONING</text>
+  <text x="960" y="44" class="k">HUMAN IN THE LOOP</text>
+
+  <rect class="box" x="40" y="64" width="230" height="86" rx="12"/>
+  <text x="58" y="96" class="t">Geotagged photos</text><text x="58" y="120" class="s">407 street photos, EXIF GPS</text><text x="58" y="138" class="s">+ field shooting logs</text>
+  <rect class="box" x="40" y="186" width="230" height="86" rx="12"/>
+  <text x="58" y="218" class="t">Walking videos</text><text x="58" y="242" class="s">27 clips along the sidewalk</text><text x="58" y="260" class="s">frames every ~5 m</text>
+  <rect class="box" x="40" y="308" width="230" height="86" rx="12"/>
+  <text x="58" y="340" class="t">OpenStreetMap</text><text x="58" y="364" class="s">homes, schools, subway,</text><text x="58" y="382" class="s">parks, land use (ODbL)</text>
+
+  <rect class="box" x="330" y="64" width="310" height="86" rx="12"/>
+  <text x="348" y="96" class="t">SAM 3 text prompts</text><text x="348" y="120" class="s">wall · window · fence · gate · trees ·</text><text x="348" y="138" class="s">AC unit · cooling tower · generator</text>
+  <rect class="box" x="330" y="186" width="310" height="86" rx="12"/>
+  <text x="348" y="218" class="t">YOLO11-pose + ByteTrack</text><text x="348" y="242" class="s">unique pedestrians / 100 m, sitting</text><text x="348" y="260" class="s">frontage vs opposite / neighbour</text>
+  <rect class="box" x="330" y="308" width="310" height="86" rx="12"/>
+  <text x="348" y="340" class="t">OSMnx context</text><text x="348" y="364" class="s">setback rings 61 m / 152 m,</text><text x="348" y="382" class="s">distances, land-use mix</text>
+  <rect x="330" y="420" width="310" height="58" rx="12" fill="#10302e"/>
+  <text x="348" y="446" style="font-size:14px;font-weight:700;fill:#fff">Privacy gate</text><text x="348" y="466" style="font-size:12.5px;fill:#cfe6df">blur faces + plates, codes not names</text>
+
+  <rect x="700" y="120" width="210" height="220" rx="14" fill="#10302e"/>
+  <text x="720" y="154" style="font-size:17px;font-weight:700;fill:#fff">Claude agent</text>
+  <text x="720" y="176" style="font-size:12.5px;fill:#9fc9bd">tool use</text>
+  <g style="font-size:12px;fill:#e5f1ed;font-family:Consolas,monospace">
+    <text x="720" y="204">get_site_summary</text><text x="720" y="222">check_guidelines</text><text x="720" y="240">compare_sides · rank_sites</text>
+    <text x="720" y="258">list_evidence · view_image</text><text x="720" y="276">propose_intervention</text><text x="720" y="294">write_brief</text>
+  </g>
+  <rect class="box" x="700" y="370" width="210" height="70" rx="12"/>
+  <text x="718" y="398" class="t">Benchmarks</text><text x="718" y="420" class="s">Fairfax · Loudoun · ULI · PLDP</text>
+
+  <rect class="box" x="960" y="64" width="200" height="150" rx="12"/>
+  <text x="978" y="96" class="t">Web app</text><text x="978" y="120" class="s">map + score ranking</text><text x="978" y="140" class="s">frontage vs control</text><text x="978" y="160" class="s">masks, checklist</text><text x="978" y="180" class="s">evidence-linked brief</text>
+  <rect x="960" y="250" width="200" height="110" rx="12" fill="#e2f1ea" stroke="#9fd3bd" stroke-width="1.5"/>
+  <text x="978" y="282" class="t">Planner decides</text><text x="978" y="306" class="s">approve · edit · reject</text><text x="978" y="326" class="s">each recommendation</text><text x="978" y="346" class="s">export decisions</text>
+
+  <path class="l" d="M270,107 H326"/><path class="l" d="M270,229 H326"/><path class="l" d="M270,351 H326"/>
+  <path class="l" d="M640,107 C672,107 668,180 696,190"/><path class="l" d="M640,229 H696"/><path class="l" d="M640,351 C672,351 668,290 696,280"/>
+  <path class="l" d="M805,370 V344"/>
+  <path class="l" d="M910,180 C935,180 930,140 956,140"/><path class="l" d="M1060,214 V246"/>
+</svg>

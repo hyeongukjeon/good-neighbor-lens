@@ -1,0 +1,375 @@
+{
+ "site": "L05",
+ "question": "Is the data center at L05 (Sangam) a good neighbor at street level? What should change first?",
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:47:01+00:00",
+ "brief": {
+  "headline": "L05, Sangam is a fairly good neighbor at street level (score 74). It needs somewhere to sit and more active ground-floor edge.",
+  "verdict": "good_neighbor",
+  "summary": "L05, Sangam has an open, green frontage with people walking along it. It beats its neighbouring block on blank walls (0.63 vs 0.79) and on windows (0.37 vs 0.21). Greenery and fencing pass the checklist, and pedestrian flow is slightly higher than at the control. The weak points are an active-facade part score of 0.37, no one sitting at the frontage, and a few equipment items. First change: add seating, then activate the blankest stretches. This rests on one short walk and automated segmentation.",
+  "findings": [
+   {
+    "text": "Frontage is less blank than the neighbour block: blank-wall 0.628 vs 0.789, window ratio 0.372 vs 0.211. The checklist still marks it 'watch'.",
+    "evidence_ids": [
+     "windows_principal_facade"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "Greenery (0.262) and a permeable edge (fence share 0.05) both pass. The images show trees and planting between the building and the pavement.",
+    "evidence_ids": [
+     "IMG_2552_f0007",
+     "natural_screening",
+     "permeable_edge"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "20.5 pedestrians per 100 m at the frontage vs 19.0 at the control, but 0 people sitting vs 0.97 per 100 m at the control.",
+    "evidence_ids": [
+     "public_life"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The weakest score part is the active facade (0.37). The blankest frames are IMG_2552_f0007 and IMG_2552_f0010 (about 0.97-0.98), though trees cover much of the wall there.",
+    "evidence_ids": [
+     "IMG_2552_f0007",
+     "IMG_2552_f0010"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Equipment appears in 3 of 56 frontage images, and the same share appears at the control. The one item seen in IMG_2552_f0007 is a street cabinet that may not be the data center's.",
+    "evidence_ids": [
+     "IMG_2552_f0007",
+     "equipment_screened"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Nearest homes are 81 m away, with none within 61 m and 5 within 152 m. This is 'watch' against the Fairfax and Loudoun benchmarks, which are not Korean law. A school is 82 m away and a bus stop 38 m.",
+    "evidence_ids": [
+     "residential_setback"
+    ],
+    "kind": "context"
+   }
+  ],
+  "caveats": "The data come from a short walk on a single day and from automated segmentation. Trees in front of facades can raise the blank-wall figure, and the 'fence' and 'equipment' labels can pick up tree guards and street cabinets (IMG_2551_f0025, IMG_2552_f0007). The frontage and control have different sample sizes (56 and 73 images, 190 m and 310 m walked), and only 3 people were seen sitting in total. The checklist benchmarks come from US counties and ULI, not Korean regulation. Check the findings on site before changing anything."
+ },
+ "interventions": [
+  {
+   "id": "L05-R1",
+   "title": "Add seating and a lingering spot along the frontage",
+   "problem": "Foot traffic at the frontage is slightly higher than at the control block (20.5 vs 19.0 people per 100 m), but nobody was seen sitting there (0.0 vs 0.97 per 100 m at the control). The frontage has a pedestrian flow but no place to stop.",
+   "action": "Place benches or movable seats in the planted strip along the frontage, near the corner crossing and bus stop (38 m away). Use the existing tree and landscaping edge for shade and shelter.",
+   "location": "Frontage sidewalk, around the corner crossing (walk position about 30-60 m in video IMG_2552)",
+   "evidence_ids": [
+    "public_life",
+    "IMG_2552_f0007",
+    "IMG_2552_f0013"
+   ],
+   "guideline_ids": [
+    "public_life"
+   ],
+   "impact": "medium",
+   "effort": "low",
+   "status": "proposed"
+  },
+  {
+   "id": "L05-R2",
+   "title": "Activate the blankest stretches of the frontage",
+   "problem": "Blank-wall ratio on the frontage is 0.628 (window ratio 0.372), better than the control block (0.789) but still flagged \"watch\". The active-facade score part is the weakest at 0.37. The most blank frames are IMG_2552_f0007 (0.98) and IMG_2552_f0010 (0.97). In IMG_2552_f0007 trees cover much of the facade, so part of this figure may come from the segmentation.",
+   "action": "Check on site which of these stretches is a true solid wall. On those, add visible active uses at street level, such as a café or exhibition window, a display wall or a mural. Keep the glass lobby as the model for the rest.",
+   "location": "Frontage near the start of the IMG_2552 walk (about 30-45 m) and the stretch at IMG_2551 about 90 m",
+   "evidence_ids": [
+    "IMG_2552_f0007",
+    "IMG_2552_f0010",
+    "IMG_2551_f0019",
+    "windows_principal_facade"
+   ],
+   "guideline_ids": [
+    "windows_principal_facade"
+   ],
+   "impact": "high",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "L05-R3",
+   "title": "Confirm and screen visible equipment",
+   "problem": "3 of 56 frontage images show equipment (share 0.054), about the same as the control (0.055), so the checklist says \"watch\". In IMG_2552_f0007 the item flagged is a magenta street cabinet at the sidewalk edge, which may not belong to the data center.",
+   "action": "Identify who owns each cabinet or unit. Screen the ones on the data center plot with a hedge or slatted enclosure that matches the existing planting.",
+   "location": "Frontage sidewalk edge near IMG_2552_f0007 (about 30 m)",
+   "evidence_ids": [
+    "IMG_2552_f0007",
+    "equipment_screened"
+   ],
+   "guideline_ids": [
+    "equipment_screened"
+   ],
+   "impact": "low",
+   "effort": "low",
+   "status": "proposed"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "equipment_screened",
+   "title": "Cooling and power equipment enclosed or screened from the street",
+   "source": "Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)",
+   "evidence": "Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator",
+   "value": 0.054,
+   "status": "watch",
+   "detail": "3 of 56 frontage images show equipment"
+  },
+  {
+   "id": "residential_setback",
+   "title": "Setback from residential property (Fairfax 200 ft / 61 m; Loudoun best practice 500 ft / 152 m)",
+   "source": "Fairfax County ZOA 2024; Loudoun County 15 Best Practices for Communities Considering Data Centers",
+   "evidence": "OSM distance from the data center footprint to the nearest residential building or zone",
+   "value": 81.2,
+   "status": "watch",
+   "detail": "nearest residential 81.2 m; 0 residential buildings within 61 m, 5 within 152 m"
+  },
+  {
+   "id": "windows_principal_facade",
+   "title": "Windows / active uses on principal facades instead of blank walls",
+   "source": "Loudoun County 15 Best Practices; ULI 2024",
+   "evidence": "Facade-weighted blank-wall ratio and window ratio on the data center frontage",
+   "value": 0.628,
+   "status": "watch",
+   "detail": "blank-wall ratio 0.628, window ratio 0.372 (control block 0.789)"
+  },
+  {
+   "id": "natural_screening",
+   "title": "Natural screening: street trees, hedges, landscaped buffer",
+   "source": "Loudoun County 15 Best Practices; Fairfax ZOA 2024 (landscaping and screening)",
+   "evidence": "Mean greenery share (trees + shrubs) in frontage images",
+   "value": 0.262,
+   "status": "pass",
+   "detail": "greenery share 0.262 (control 0.293)"
+  },
+  {
+   "id": "permeable_edge",
+   "title": "Avoid long fenced / walled edges facing the sidewalk",
+   "source": "ULI 2024 (site design and community integration)",
+   "evidence": "Fence and security-gate share of the street edge",
+   "value": 0.05,
+   "status": "pass",
+   "detail": "fence/gate share of street edge 0.05 (control 0.01)"
+  },
+  {
+   "id": "public_life",
+   "title": "People still walk and linger along the frontage",
+   "source": "Gehl Institute Public Life Data Protocol (method); compared with the neighbour block or opposite sidewalk",
+   "evidence": "Pedestrians met per 100 m walked and people sitting, data center frontage vs control",
+   "value": 20.5,
+   "status": "pass",
+   "detail": "20.5 pedestrians / 100 m at the frontage vs 19.0 at the control (ratio 1.08)"
+  },
+  {
+   "id": "transit_proximity",
+   "title": "Location relative to transit (Fairfax: within 1 mile of Metro needs extra review)",
+   "source": "Fairfax County ZOA 2024. Reported for context; Seoul's dense transit network makes this a weak criterion",
+   "evidence": "OSM distance to the nearest subway station",
+   "value": 627.3,
+   "status": "info",
+   "detail": "nearest subway 627.3 m"
+  }
+ ],
+ "trace": [
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "L05"
+   },
+   "summary": "{\"site\": \"L05\", \"area_en\": \"Sangam\", \"area_ko\": \"상암\", \"selection_note\": \"most open frontage (glass lobby, public space)\", \"good_neighbor_score\": 74, \"score_parts\": {\"active_facade\": 0.37, \"greenery\": 0.87, \"no_exposed_equipment\": 0.82, \"open_edge\": 0.88, \"street_life\": 1.0}, \"context\": {\"site\": \"L05\", \"dc_center\": {\"lat\": 37.580538, \"lon\": 126.887898}, \"dc_locate_method\": \"distance fit to field lo..."
+  },
+  {
+   "type": "tool",
+   "name": "check_guidelines",
+   "input": {
+    "site": "L05"
+   },
+   "summary": "[{\"id\": \"equipment_screened\", \"title\": \"Cooling and power equipment enclosed or screened from the street\", \"source\": \"Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)\", \"evidence\": \"Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator\", \"value\": 0.054, \"status\": \"watch\", \"detail\": \"3 ..."
+  },
+  {
+   "type": "tool",
+   "name": "compare_sides",
+   "input": {
+    "site": "L05"
+   },
+   "summary": "{\"site\": \"L05\", \"control\": \"neighbour\", \"metrics\": {\"blank_wall_ratio\": {\"dc_frontage\": 0.628, \"neighbour\": 0.789}, \"window_ratio\": {\"dc_frontage\": 0.372, \"neighbour\": 0.211}, \"fence_share\": {\"dc_frontage\": 0.05, \"neighbour\": 0.01}, \"greenery\": {\"dc_frontage\": 0.262, \"neighbour\": 0.293}, \"equipment_share\": {\"dc_frontage\": 0.054, \"neighbour\": 0.055}, \"n_images\": {\"dc_frontage\": 56, \"neighbour\": 73}..."
+  },
+  {
+   "type": "tool",
+   "name": "list_evidence",
+   "input": {
+    "site": "L05",
+    "sort": "blank_wall_ratio"
+   },
+   "summary": "[{\"id\": \"IMG_2550_f0046\", \"kind\": \"frame\", \"zone\": \"neighbour\", \"walk_m\": 225.0, \"blank_wall_ratio\": 1.0, \"window_ratio\": 0.0, \"fence_share\": 0.005, \"greenery\": 0.3669, \"equipment_count\": 0, \"people_count\": 7}, {\"id\": \"IMG_2550_f0052\", \"kind\": \"frame\", \"zone\": \"neighbour\", \"walk_m\": 255.0, \"blank_wall_ratio\": 1.0, \"window_ratio\": 0.0, \"fence_share\": 0.0, \"greenery\": 0.3408, \"equipment_count\": 1, \"..."
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "L05",
+    "image_id": "IMG_2552_f0007"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "L05",
+    "image_id": "IMG_2551_f0025"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Add seating and a lingering spot along the frontage",
+    "problem": "Foot traffic at the frontage is slightly higher than at the control block (20.5 vs 19.0 people per 100 m), but nobody was seen sitting there (0.0 vs 0.97 per 100 m at the control). The frontage has a pedestrian flow but no place to stop.",
+    "action": "Place benches or movable seats in the planted strip along the frontage, near the corner crossing and bus stop (38 m away). Use the existing tree and landscaping edge for shade and shelter.",
+    "location": "Frontage sidewalk, around the corner crossing (walk position about 30-60 m in video IMG_2552)",
+    "evidence_ids": [
+     "public_life",
+     "IMG_2552_f0007",
+     "IMG_2552_f0013"
+    ],
+    "guideline_ids": [
+     "public_life"
+    ],
+    "impact": "medium",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "L05-R1"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Activate the blankest stretches of the frontage",
+    "problem": "Blank-wall ratio on the frontage is 0.628 (window ratio 0.372), better than the control block (0.789) but still flagged \"watch\". The active-facade score part is the weakest at 0.37. The most blank frames are IMG_2552_f0007 (0.98) and IMG_2552_f0010 (0.97). In IMG_2552_f0007 trees cover much of the facade, so part of this figure may come from the segmentation.",
+    "action": "Check on site which of these stretches is a true solid wall. On those, add visible active uses at street level, such as a café or exhibition window, a display wall or a mural. Keep the glass lobby as the model for the rest.",
+    "location": "Frontage near the start of the IMG_2552 walk (about 30-45 m) and the stretch at IMG_2551 about 90 m",
+    "evidence_ids": [
+     "IMG_2552_f0007",
+     "IMG_2552_f0010",
+     "IMG_2551_f0019",
+     "windows_principal_facade"
+    ],
+    "guideline_ids": [
+     "windows_principal_facade"
+    ],
+    "impact": "high",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "L05-R2"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Confirm and screen visible equipment",
+    "problem": "3 of 56 frontage images show equipment (share 0.054), about the same as the control (0.055), so the checklist says \"watch\". In IMG_2552_f0007 the item flagged is a magenta street cabinet at the sidewalk edge, which may not belong to the data center.",
+    "action": "Identify who owns each cabinet or unit. Screen the ones on the data center plot with a hedge or slatted enclosure that matches the existing planting.",
+    "location": "Frontage sidewalk edge near IMG_2552_f0007 (about 30 m)",
+    "evidence_ids": [
+     "IMG_2552_f0007",
+     "equipment_screened"
+    ],
+    "guideline_ids": [
+     "equipment_screened"
+    ],
+    "impact": "low",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "L05-R3"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "L05, Sangam is a fairly good neighbor at street level (score 74). It needs somewhere to sit and more active ground-floor edge.",
+    "verdict": "good_neighbor",
+    "summary": "L05, Sangam has an open, green frontage with people walking along it. It beats its neighbouring block on blank walls (0.63 vs 0.79) and on windows (0.37 vs 0.21). Greenery and fencing pass the checklist, and pedestrian flow is slightly higher than at the control. The weak points are an active-facade part score of 0.37, no one sitting at the frontage, and a few equipment items. First change: add seating, then activate the blankest stretches. This rests on one short walk and automated segmentation.",
+    "findings": [
+     {
+      "text": "Frontage is less blank than the neighbour block: blank-wall 0.628 vs 0.789, window ratio 0.372 vs 0.211. The checklist still marks it 'watch'.",
+      "evidence_ids": [
+       "windows_principal_facade"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "Greenery (0.262) and a permeable edge (fence share 0.05) both pass. The images show trees and planting between the building and the pavement.",
+      "evidence_ids": [
+       "IMG_2552_f0007",
+       "natural_screening",
+       "permeable_edge"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "20.5 pedestrians per 100 m at the frontage vs 19.0 at the control, but 0 people sitting vs 0.97 per 100 m at the control.",
+      "evidence_ids": [
+       "public_life"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The weakest score part is the active facade (0.37). The blankest frames are IMG_2552_f0007 and IMG_2552_f0010 (about 0.97-0.98), though trees cover much of the wall there.",
+      "evidence_ids": [
+       "IMG_2552_f0007",
+       "IMG_2552_f0010"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Equipment appears in 3 of 56 frontage images, and the same share appears at the control. The one item seen in IMG_2552_f0007 is a street cabinet that may not be the data center's.",
+      "evidence_ids": [
+       "IMG_2552_f0007",
+       "equipment_screened"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Nearest homes are 81 m away, with none within 61 m and 5 within 152 m. This is 'watch' against the Fairfax and Loudoun benchmarks, which are not Korean law. A school is 82 m away and a bus stop 38 m.",
+      "evidence_ids": [
+       "residential_setback"
+      ],
+      "kind": "context"
+     }
+    ],
+    "caveats": "The data come from a short walk on a single day and from automated segmentation. Trees in front of facades can raise the blank-wall figure, and the 'fence' and 'equipment' labels can pick up tree guards and street cabinets (IMG_2551_f0025, IMG_2552_f0007). The frontage and control have different sample sizes (56 and 73 images, 190 m and 310 m walked), and only 3 people were seen sitting in total. The checklist benchmarks come from US counties and ULI, not Korean regulation. Check the findings on site before changing anything."
+   },
+   "summary": {
+    "saved": true
+   }
+  },
+  {
+   "type": "note",
+   "text": "L05 (Sangam) is a fairly good neighbor at street level. Its Good Neighbor Score is 74. The brief is saved.\n\n**What works**\n- **Walls and windows:** The frontage is less blank than the neighbouring block. Blank-wall ratio is 0.63 against 0.79, and window ratio is 0.37 against 0.21.\n- **Greenery and edge:** Greenery and the open edge both pass the checklist.\n- **People:** Pedestrian flow is slightly higher at the frontage than at the control (20.5 against 19.0 per 100 m).\n\n**What to change first**\n1. **Add seating along the frontage.** No one was seen sitting there, against 0.97 per 100 m on the neighbouring block. People walk past but have nowhere to stop. This is low effort and medium impact (L05-R1).\n2. **Activate the blankest stretches.** The active-facade part of the score is the weakest, at 0.37. I'd add a café window, display wall or mural where the wall is truly solid (L05-R2). In IMG_2552_f0007, trees cover much of the wall, so I'd check on site first. This is rated high impact and medium effort.\n3. **Confirm and screen visible equipment.** Equipment shows in 3 of 56 frontage images. The item in IMG_2552_f0007 looks like a street cabinet that may not belong to the data center (L05-R3). This is low priority.\n\n**Caveats**\n- The data come from one short walk on one day and from automated segmentation.\n- Tree cover can inflate the blank-wall figure.\n- The \"fence\" label picked up a tree guard in IMG_2551_f0025.\n- Only 3 people were seen sitting across the whole walk, so the seating comparison is thin.\n- The checklist benchmarks come from US counties and ULI, not Korean law. The nearest homes are 81 m away, which is a \"watch\" against those benchmarks."
+  }
+ ],
+ "usage": {
+  "input": 22261,
+  "output": 3671,
+  "cache_read": 9676,
+  "cache_write": 0
+ },
+ "est_cost_usd": 0.082
+}

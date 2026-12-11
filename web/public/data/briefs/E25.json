@@ -1,0 +1,364 @@
+{
+ "site": "E25",
+ "question": "Is the data center at E25 (Yeouido) a good neighbor at street level? What should change first?",
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:46:35+00:00",
+ "brief": {
+  "headline": "E25, Yeouido is a mixed neighbour: it has an open edge and is far from homes, but its frontage is blank, bare of greenery and shows equipment.",
+  "verdict": "mixed",
+  "summary": "E25 scores 43 on the Good Neighbor Score. The site is in a commercial area with the nearest homes 480 m away. Its street edge is open (fence share 0.03), and the street is busy. The frontage is weaker than the neighbouring block on every measure: more blank wall, less greenery, more visible equipment and fewer people. Fix the equipment first, then add planting, then liven up the wall. These results come from automated segmentation of one short walk (16 frontage images, about 80 m), so treat them as indicative.",
+  "findings": [
+   {
+    "text": "Equipment is visible in 5 of 16 frontage images (share 0.312 vs 0.18 on the neighbour block). The equipment_screened check fails.",
+    "evidence_ids": [
+     "equipment_screened",
+     "IMG_2243_f0028"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Greenery is 0.067 on the frontage vs 0.218 on the neighbour block. The natural_screening check fails.",
+    "evidence_ids": [
+     "natural_screening",
+     "IMG_2243_f0019"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The wall is 84% blank (control 76%) with a window ratio of 0.162. Frontage foot traffic is 40 people per 100 m vs 66.8 at the control. Nobody was seen sitting and there are no benches.",
+    "evidence_ids": [
+     "windows_principal_facade",
+     "public_life",
+     "IMG_2243_f0016"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The edge is permeable, with a fence share of 0.03 vs 0.11 on the control. The site is 480 m from homes and 48 m from a subway station.",
+    "evidence_ids": [
+     "permeable_edge",
+     "residential_setback"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "The street itself is lively, at 66.8 people per 100 m on the neighbouring block. The frontage is a quieter gap in that flow.",
+    "evidence_ids": [
+     "public_life"
+    ],
+    "kind": "context"
+   }
+  ],
+  "caveats": "The data come from one short walk on one day, and only 16 frames cover the frontage. The segmentation can count vents and louvres as windows or equipment, and I checked only two images by eye. The benchmarks come from Fairfax, Loudoun, ULI and Gehl. They are good-practice references, not Korean legal requirements."
+ },
+ "interventions": [
+  {
+   "id": "E25-R1",
+   "title": "Screen exposed equipment along the frontage",
+   "problem": "Equipment appears in 5 of 16 frontage images (share 0.312 vs 0.18 on the neighbour block). The no_exposed_equipment score part is 0.0. Checklist item equipment_screened fails.",
+   "action": "Enclose or screen street-visible cooling, power and service equipment with louvred enclosures or planted screens. Move the service items at the base of the wall (bins, carts) off the pavement or behind doors. Check on site which units are the source, because the segmentation may include vents and louvres.",
+   "location": "Data center frontage, the stretch about 75–135 m along the walk (IMG_2243 frames)",
+   "evidence_ids": [
+    "IMG_2243_f0028",
+    "equipment_screened"
+   ],
+   "guideline_ids": [
+    "equipment_screened"
+   ],
+   "impact": "high",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "E25-R2",
+   "title": "Add street trees and planting along the blank frontage",
+   "problem": "Greenery on the frontage is 0.067 against 0.218 on the neighbour block. The natural_screening check fails, and the greenery score part is 0.22.",
+   "action": "Plant street trees and low hedges or planters in the sidewalk or the building setback, matching the neighbouring block's canopy. Use planting to soften the base of the wall and to hide ground-level equipment.",
+   "location": "Data center frontage sidewalk, full 80 m walked stretch",
+   "evidence_ids": [
+    "IMG_2243_f0019",
+    "IMG_2243_f0028",
+    "natural_screening"
+   ],
+   "guideline_ids": [
+    "natural_screening"
+   ],
+   "impact": "medium",
+   "effort": "low",
+   "status": "proposed"
+  },
+  {
+   "id": "E25-R3",
+   "title": "Activate the blank wall and add seating",
+   "problem": "The frontage blank-wall ratio is 0.838 (control 0.762) and the window ratio is 0.162. Pedestrian flow is 40 per 100 m vs 66.8 at the control. No one was sitting on the frontage and there are no benches, while the control has 12 images with benches.",
+   "action": "Add art or graphic treatment, display windows or a small public-facing use (for example a lobby display or café kiosk) at the pavement edge. Add a few benches next to the planting.",
+   "location": "Data center frontage, especially around 75 m, where the blank-wall ratio peaks at 0.933",
+   "evidence_ids": [
+    "IMG_2243_f0016",
+    "windows_principal_facade",
+    "public_life"
+   ],
+   "guideline_ids": [
+    "windows_principal_facade",
+    "public_life"
+   ],
+   "impact": "medium",
+   "effort": "medium",
+   "status": "proposed"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "equipment_screened",
+   "title": "Cooling and power equipment enclosed or screened from the street",
+   "source": "Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)",
+   "evidence": "Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator",
+   "value": 0.312,
+   "status": "fail",
+   "detail": "5 of 16 frontage images show equipment"
+  },
+  {
+   "id": "residential_setback",
+   "title": "Setback from residential property (Fairfax 200 ft / 61 m; Loudoun best practice 500 ft / 152 m)",
+   "source": "Fairfax County ZOA 2024; Loudoun County 15 Best Practices for Communities Considering Data Centers",
+   "evidence": "OSM distance from the data center footprint to the nearest residential building or zone",
+   "value": 480.1,
+   "status": "pass",
+   "detail": "nearest residential 480.1 m; 0 residential buildings within 61 m, 0 within 152 m"
+  },
+  {
+   "id": "windows_principal_facade",
+   "title": "Windows / active uses on principal facades instead of blank walls",
+   "source": "Loudoun County 15 Best Practices; ULI 2024",
+   "evidence": "Facade-weighted blank-wall ratio and window ratio on the data center frontage",
+   "value": 0.838,
+   "status": "watch",
+   "detail": "blank-wall ratio 0.838, window ratio 0.162 (control block 0.762)"
+  },
+  {
+   "id": "natural_screening",
+   "title": "Natural screening: street trees, hedges, landscaped buffer",
+   "source": "Loudoun County 15 Best Practices; Fairfax ZOA 2024 (landscaping and screening)",
+   "evidence": "Mean greenery share (trees + shrubs) in frontage images",
+   "value": 0.067,
+   "status": "fail",
+   "detail": "greenery share 0.067 (control 0.218)"
+  },
+  {
+   "id": "permeable_edge",
+   "title": "Avoid long fenced / walled edges facing the sidewalk",
+   "source": "ULI 2024 (site design and community integration)",
+   "evidence": "Fence and security-gate share of the street edge",
+   "value": 0.03,
+   "status": "pass",
+   "detail": "fence/gate share of street edge 0.03 (control 0.11)"
+  },
+  {
+   "id": "public_life",
+   "title": "People still walk and linger along the frontage",
+   "source": "Gehl Institute Public Life Data Protocol (method); compared with the neighbour block or opposite sidewalk",
+   "evidence": "Pedestrians met per 100 m walked and people sitting, data center frontage vs control",
+   "value": 40.0,
+   "status": "watch",
+   "detail": "40.0 pedestrians / 100 m at the frontage vs 66.8 at the control (ratio 0.6)"
+  },
+  {
+   "id": "transit_proximity",
+   "title": "Location relative to transit (Fairfax: within 1 mile of Metro needs extra review)",
+   "source": "Fairfax County ZOA 2024. Reported for context; Seoul's dense transit network makes this a weak criterion",
+   "evidence": "OSM distance to the nearest subway station",
+   "value": 48.3,
+   "status": "info",
+   "detail": "nearest subway 48.3 m"
+  }
+ ],
+ "trace": [
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "E25"
+   },
+   "summary": "{\"site\": \"E25\", \"area_en\": \"Yeouido\", \"area_ko\": \"여의도\", \"selection_note\": \"busiest sidewalk\", \"good_neighbor_score\": 43, \"score_parts\": {\"active_facade\": 0.16, \"greenery\": 0.22, \"no_exposed_equipment\": 0.0, \"open_edge\": 0.93, \"street_life\": 1.0}, \"context\": {\"site\": \"E25\", \"dc_center\": {\"lat\": 37.528651, \"lon\": 126.91865}, \"dc_locate_method\": \"distance fit to field log (median error 11 m)\", \"dc_fo..."
+  },
+  {
+   "type": "tool",
+   "name": "check_guidelines",
+   "input": {
+    "site": "E25"
+   },
+   "summary": "[{\"id\": \"equipment_screened\", \"title\": \"Cooling and power equipment enclosed or screened from the street\", \"source\": \"Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)\", \"evidence\": \"Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator\", \"value\": 0.312, \"status\": \"fail\", \"detail\": \"5 o..."
+  },
+  {
+   "type": "tool",
+   "name": "compare_sides",
+   "input": {
+    "site": "E25"
+   },
+   "summary": "{\"site\": \"E25\", \"control\": \"neighbour\", \"metrics\": {\"blank_wall_ratio\": {\"dc_frontage\": 0.838, \"neighbour\": 0.762}, \"window_ratio\": {\"dc_frontage\": 0.162, \"neighbour\": 0.238}, \"fence_share\": {\"dc_frontage\": 0.03, \"neighbour\": 0.11}, \"greenery\": {\"dc_frontage\": 0.067, \"neighbour\": 0.218}, \"equipment_share\": {\"dc_frontage\": 0.312, \"neighbour\": 0.18}, \"n_images\": {\"dc_frontage\": 16, \"neighbour\": 111}..."
+  },
+  {
+   "type": "note",
+   "text": "Let me look at the evidence."
+  },
+  {
+   "type": "tool",
+   "name": "list_evidence",
+   "input": {
+    "site": "E25",
+    "zone": "dc_frontage",
+    "sort": "equipment_count"
+   },
+   "summary": "[{\"id\": \"IMG_2243_f0016\", \"kind\": \"frame\", \"zone\": \"dc_frontage\", \"walk_m\": 75.0, \"blank_wall_ratio\": 0.933, \"window_ratio\": 0.067, \"fence_share\": 0.0, \"greenery\": 0.1333, \"equipment_count\": 0, \"people_count\": 4}, {\"id\": \"IMG_2243_f0019\", \"kind\": \"frame\", \"zone\": \"dc_frontage\", \"walk_m\": 90.0, \"blank_wall_ratio\": 0.876, \"window_ratio\": 0.124, \"fence_share\": 0.071, \"greenery\": 0.0315, \"equipment_co..."
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E25",
+    "image_id": "IMG_2243_f0016"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E25",
+    "image_id": "IMG_2243_f0028"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Screen exposed equipment along the frontage",
+    "problem": "Equipment appears in 5 of 16 frontage images (share 0.312 vs 0.18 on the neighbour block). The no_exposed_equipment score part is 0.0. Checklist item equipment_screened fails.",
+    "action": "Enclose or screen street-visible cooling, power and service equipment with louvred enclosures or planted screens. Move the service items at the base of the wall (bins, carts) off the pavement or behind doors. Check on site which units are the source, because the segmentation may include vents and louvres.",
+    "location": "Data center frontage, the stretch about 75–135 m along the walk (IMG_2243 frames)",
+    "evidence_ids": [
+     "IMG_2243_f0028",
+     "equipment_screened"
+    ],
+    "guideline_ids": [
+     "equipment_screened"
+    ],
+    "impact": "high",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "E25-R1"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Add street trees and planting along the blank frontage",
+    "problem": "Greenery on the frontage is 0.067 against 0.218 on the neighbour block. The natural_screening check fails, and the greenery score part is 0.22.",
+    "action": "Plant street trees and low hedges or planters in the sidewalk or the building setback, matching the neighbouring block's canopy. Use planting to soften the base of the wall and to hide ground-level equipment.",
+    "location": "Data center frontage sidewalk, full 80 m walked stretch",
+    "evidence_ids": [
+     "IMG_2243_f0019",
+     "IMG_2243_f0028",
+     "natural_screening"
+    ],
+    "guideline_ids": [
+     "natural_screening"
+    ],
+    "impact": "medium",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "E25-R2"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Activate the blank wall and add seating",
+    "problem": "The frontage blank-wall ratio is 0.838 (control 0.762) and the window ratio is 0.162. Pedestrian flow is 40 per 100 m vs 66.8 at the control. No one was sitting on the frontage and there are no benches, while the control has 12 images with benches.",
+    "action": "Add art or graphic treatment, display windows or a small public-facing use (for example a lobby display or café kiosk) at the pavement edge. Add a few benches next to the planting.",
+    "location": "Data center frontage, especially around 75 m, where the blank-wall ratio peaks at 0.933",
+    "evidence_ids": [
+     "IMG_2243_f0016",
+     "windows_principal_facade",
+     "public_life"
+    ],
+    "guideline_ids": [
+     "windows_principal_facade",
+     "public_life"
+    ],
+    "impact": "medium",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "E25-R3"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "E25, Yeouido is a mixed neighbour: it has an open edge and is far from homes, but its frontage is blank, bare of greenery and shows equipment.",
+    "verdict": "mixed",
+    "summary": "E25 scores 43 on the Good Neighbor Score. The site is in a commercial area with the nearest homes 480 m away. Its street edge is open (fence share 0.03), and the street is busy. The frontage is weaker than the neighbouring block on every measure: more blank wall, less greenery, more visible equipment and fewer people. Fix the equipment first, then add planting, then liven up the wall. These results come from automated segmentation of one short walk (16 frontage images, about 80 m), so treat them as indicative.",
+    "findings": [
+     {
+      "text": "Equipment is visible in 5 of 16 frontage images (share 0.312 vs 0.18 on the neighbour block). The equipment_screened check fails.",
+      "evidence_ids": [
+       "equipment_screened",
+       "IMG_2243_f0028"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Greenery is 0.067 on the frontage vs 0.218 on the neighbour block. The natural_screening check fails.",
+      "evidence_ids": [
+       "natural_screening",
+       "IMG_2243_f0019"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The wall is 84% blank (control 76%) with a window ratio of 0.162. Frontage foot traffic is 40 people per 100 m vs 66.8 at the control. Nobody was seen sitting and there are no benches.",
+      "evidence_ids": [
+       "windows_principal_facade",
+       "public_life",
+       "IMG_2243_f0016"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The edge is permeable, with a fence share of 0.03 vs 0.11 on the control. The site is 480 m from homes and 48 m from a subway station.",
+      "evidence_ids": [
+       "permeable_edge",
+       "residential_setback"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "The street itself is lively, at 66.8 people per 100 m on the neighbouring block. The frontage is a quieter gap in that flow.",
+      "evidence_ids": [
+       "public_life"
+      ],
+      "kind": "context"
+     }
+    ],
+    "caveats": "The data come from one short walk on one day, and only 16 frames cover the frontage. The segmentation can count vents and louvres as windows or equipment, and I checked only two images by eye. The benchmarks come from Fairfax, Loudoun, ULI and Gehl. They are good-practice references, not Korean legal requirements."
+   },
+   "summary": {
+    "saved": true
+   }
+  }
+ ],
+ "usage": {
+  "input": 17727,
+  "output": 2714,
+  "cache_read": 12095,
+  "cache_write": 0
+ },
+ "est_cost_usd": 0.064
+}

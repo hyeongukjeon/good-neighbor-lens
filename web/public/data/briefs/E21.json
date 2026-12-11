@@ -1,0 +1,386 @@
+{
+ "site": "E21",
+ "question": "Is the data center at E21 (Boramae) a good neighbor at street level? What should change first?",
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:47:24+00:00",
+ "brief": {
+  "headline": "E21, Boramae is a mixed neighbour: the street is green and busy, but the frontage is mostly blank wall and sits 16 m from homes.",
+  "verdict": "mixed",
+  "summary": "E21 scores 53 on the Good Neighbor Score. Street life (1.0), greenery (0.78) and open edge (0.70) are strong. Active facade (0.17) and equipment (0.10) are weak. The frontage looks much like the neighbouring block: blank-wall ratio 0.834 against 0.829, so it does little worse than its surroundings, but it adds nothing either. The nearest home is 16.1 m away, against the 61 m Fairfax benchmark, and this can't be changed by design. Change the blank walls first, then check and screen the equipment.",
+  "findings": [
+   {
+    "text": "Frontage is 83% blank wall, up to 0.95–0.99 in frames at 90–135 m of the walk. The control block is almost the same (0.829).",
+    "evidence_ids": [
+     "IMG_2343_f0019",
+     "IMG_2343_f0022",
+     "IMG_2343_f0028",
+     "windows_principal_facade"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "10 of 37 frontage images were flagged for equipment (share 0.27), so the screening check fails. The control block is higher at 0.381. At least one detection (IMG_2362) looks like barriers, not machinery.",
+    "evidence_ids": [
+     "IMG_2362",
+     "equipment_screened"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The nearest residential building is 16.1 m away. 2 homes are within 61 m and 46 within 152 m. This fails the setback benchmark and makes edge quality matter more.",
+    "evidence_ids": [
+     "residential_setback"
+    ],
+    "kind": "context"
+   },
+   {
+    "text": "Greenery on the frontage is 0.235 against 0.185 on the control. Street trees and planting soften the wall in the images.",
+    "evidence_ids": [
+     "IMG_2343_f0028",
+     "IMG_2362",
+     "natural_screening"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "Pedestrian flow at the frontage (17.5 per 100 m) matches the control (17.2), so the site does not deter walking. Lingering is rare: 1 person sitting.",
+    "evidence_ids": [
+     "public_life"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "Fence share is 0.121 against 0.072 on the control, with one heavily fenced frame at 75 m.",
+    "evidence_ids": [
+     "IMG_2343_f0016",
+     "permeable_edge"
+    ],
+    "kind": "concern"
+   }
+  ],
+  "caveats": "The metrics come from automated segmentation of one short walk on one day (about 120 m of frontage). Counts are small. Equipment detection can give false hits, as in IMG_2362, so confirm on site. The guideline items are international benchmarks, not Korean law. The DC location is estimated, with a median error of 19 m."
+ },
+ "interventions": [
+  {
+   "id": "E21-R1",
+   "title": "Activate the blank ground-floor wall on the long frontage stretch",
+   "problem": "Blank-wall ratio is 0.834 on the frontage (0.829 on the control), and reaches 0.95–0.99 in frames at 90–135 m of the walk (window ratio 0.008–0.046). Checklist item windows_principal_facade is \"watch\".",
+   "action": "On the 90–135 m stretch, replace the blank plinth with a glazed or active use, such as a lobby, a community display or a small café window. If that is not possible, use a mural or a vertical green wall on the plinth.",
+   "location": "Frontage walk stretch about 90–135 m (corner with the signalised crossing)",
+   "evidence_ids": [
+    "IMG_2343_f0019",
+    "IMG_2343_f0022",
+    "IMG_2343_f0028",
+    "windows_principal_facade"
+   ],
+   "guideline_ids": [
+    "windows_principal_facade"
+   ],
+   "impact": "high",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "E21-R2",
+   "title": "Verify and screen street-visible cooling or power equipment",
+   "problem": "10 of 37 frontage images were flagged for equipment (share 0.27), so the equipment_screened check fails. The control block scores higher at 0.381, so this is an area-wide pattern. Image review suggests some detections are false: in IMG_2362 the flagged item looks like orange barriers.",
+   "action": "Do a site check of the 10 flagged images. Enclose or louver any real condensers or generators facing the sidewalk, and add evergreen planting in front of them. Keep temporary barriers off the entrance plaza.",
+   "location": "Frontage faces where equipment was flagged, including the entrance plaza (IMG_2362)",
+   "evidence_ids": [
+    "IMG_2362",
+    "equipment_screened"
+   ],
+   "guideline_ids": [
+    "equipment_screened"
+   ],
+   "impact": "medium",
+   "effort": "low",
+   "status": "proposed"
+  },
+  {
+   "id": "E21-R3",
+   "title": "Soften the fenced edge and add seating at the pedestrian flow",
+   "problem": "Fence share on the frontage is 0.121 against 0.072 on the control. One frame reaches 0.699 at 75 m (IMG_2343_f0016). Only 1 person was seen sitting in the frontage zone (0.83 per 100 m), and 17.5 pedestrians per 100 m pass.",
+   "action": "Replace solid fencing with a see-through or low edge where security allows. Add benches and planting on the wide sidewalk or plaza steps so the many passers-by have a place to linger.",
+   "location": "Fenced stretch near 75 m of the walk and the entrance plaza",
+   "evidence_ids": [
+    "IMG_2343_f0016",
+    "IMG_2362",
+    "permeable_edge",
+    "public_life"
+   ],
+   "guideline_ids": [
+    "permeable_edge",
+    "public_life"
+   ],
+   "impact": "low",
+   "effort": "low",
+   "status": "proposed"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "equipment_screened",
+   "title": "Cooling and power equipment enclosed or screened from the street",
+   "source": "Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)",
+   "evidence": "Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator",
+   "value": 0.27,
+   "status": "fail",
+   "detail": "10 of 37 frontage images show equipment"
+  },
+  {
+   "id": "residential_setback",
+   "title": "Setback from residential property (Fairfax 200 ft / 61 m; Loudoun best practice 500 ft / 152 m)",
+   "source": "Fairfax County ZOA 2024; Loudoun County 15 Best Practices for Communities Considering Data Centers",
+   "evidence": "OSM distance from the data center footprint to the nearest residential building or zone",
+   "value": 16.1,
+   "status": "fail",
+   "detail": "nearest residential 16.1 m; 2 residential buildings within 61 m, 46 within 152 m"
+  },
+  {
+   "id": "windows_principal_facade",
+   "title": "Windows / active uses on principal facades instead of blank walls",
+   "source": "Loudoun County 15 Best Practices; ULI 2024",
+   "evidence": "Facade-weighted blank-wall ratio and window ratio on the data center frontage",
+   "value": 0.834,
+   "status": "watch",
+   "detail": "blank-wall ratio 0.834, window ratio 0.166 (control block 0.829)"
+  },
+  {
+   "id": "natural_screening",
+   "title": "Natural screening: street trees, hedges, landscaped buffer",
+   "source": "Loudoun County 15 Best Practices; Fairfax ZOA 2024 (landscaping and screening)",
+   "evidence": "Mean greenery share (trees + shrubs) in frontage images",
+   "value": 0.235,
+   "status": "pass",
+   "detail": "greenery share 0.235 (control 0.185)"
+  },
+  {
+   "id": "permeable_edge",
+   "title": "Avoid long fenced / walled edges facing the sidewalk",
+   "source": "ULI 2024 (site design and community integration)",
+   "evidence": "Fence and security-gate share of the street edge",
+   "value": 0.121,
+   "status": "watch",
+   "detail": "fence/gate share of street edge 0.121 (control 0.072)"
+  },
+  {
+   "id": "public_life",
+   "title": "People still walk and linger along the frontage",
+   "source": "Gehl Institute Public Life Data Protocol (method); compared with the neighbour block or opposite sidewalk",
+   "evidence": "Pedestrians met per 100 m walked and people sitting, data center frontage vs control",
+   "value": 17.5,
+   "status": "pass",
+   "detail": "17.5 pedestrians / 100 m at the frontage vs 17.2 at the control (ratio 1.02)"
+  },
+  {
+   "id": "transit_proximity",
+   "title": "Location relative to transit (Fairfax: within 1 mile of Metro needs extra review)",
+   "source": "Fairfax County ZOA 2024. Reported for context; Seoul's dense transit network makes this a weak criterion",
+   "evidence": "OSM distance to the nearest subway station",
+   "value": 114.4,
+   "status": "info",
+   "detail": "nearest subway 114.4 m"
+  }
+ ],
+ "trace": [
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "E21"
+   },
+   "summary": "{\"site\": \"E21\", \"area_en\": \"Boramae\", \"area_ko\": \"보라매\", \"selection_note\": \"closed DC vs open neighbours\", \"good_neighbor_score\": 53, \"score_parts\": {\"active_facade\": 0.17, \"greenery\": 0.78, \"no_exposed_equipment\": 0.1, \"open_edge\": 0.7, \"street_life\": 1.0}, \"context\": {\"site\": \"E21\", \"dc_center\": {\"lat\": 37.491959, \"lon\": 126.926025}, \"dc_locate_method\": \"distance fit to field log (median error 19..."
+  },
+  {
+   "type": "tool",
+   "name": "check_guidelines",
+   "input": {
+    "site": "E21"
+   },
+   "summary": "[{\"id\": \"equipment_screened\", \"title\": \"Cooling and power equipment enclosed or screened from the street\", \"source\": \"Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)\", \"evidence\": \"Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator\", \"value\": 0.27, \"status\": \"fail\", \"detail\": \"10 o..."
+  },
+  {
+   "type": "tool",
+   "name": "compare_sides",
+   "input": {
+    "site": "E21"
+   },
+   "summary": "{\"site\": \"E21\", \"control\": \"neighbour\", \"metrics\": {\"blank_wall_ratio\": {\"dc_frontage\": 0.834, \"neighbour\": 0.829}, \"window_ratio\": {\"dc_frontage\": 0.166, \"neighbour\": 0.171}, \"fence_share\": {\"dc_frontage\": 0.121, \"neighbour\": 0.072}, \"greenery\": {\"dc_frontage\": 0.235, \"neighbour\": 0.185}, \"equipment_share\": {\"dc_frontage\": 0.27, \"neighbour\": 0.381}, \"n_images\": {\"dc_frontage\": 37, \"neighbour\": 42..."
+  },
+  {
+   "type": "note",
+   "text": "Let me look at the equipment images."
+  },
+  {
+   "type": "tool",
+   "name": "list_evidence",
+   "input": {
+    "site": "E21",
+    "zone": "dc_frontage",
+    "sort": "equipment_count"
+   },
+   "summary": "[{\"id\": \"IMG_2362\", \"kind\": \"photo\", \"zone\": \"dc_frontage\", \"walk_m\": null, \"blank_wall_ratio\": 0.772, \"window_ratio\": 0.228, \"fence_share\": 0.02, \"greenery\": 0.2381, \"equipment_count\": 1, \"people_count\": 0}, {\"id\": \"IMG_2360\", \"kind\": \"photo\", \"zone\": \"dc_frontage\", \"walk_m\": null, \"blank_wall_ratio\": 0.792, \"window_ratio\": 0.208, \"fence_share\": 0.0, \"greenery\": 0.3519, \"equipment_count\": 1, \"peo..."
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E21",
+    "image_id": "IMG_2343_f0028"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E21",
+    "image_id": "IMG_2362"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Activate the blank ground-floor wall on the long frontage stretch",
+    "problem": "Blank-wall ratio is 0.834 on the frontage (0.829 on the control), and reaches 0.95–0.99 in frames at 90–135 m of the walk (window ratio 0.008–0.046). Checklist item windows_principal_facade is \"watch\".",
+    "action": "On the 90–135 m stretch, replace the blank plinth with a glazed or active use, such as a lobby, a community display or a small café window. If that is not possible, use a mural or a vertical green wall on the plinth.",
+    "location": "Frontage walk stretch about 90–135 m (corner with the signalised crossing)",
+    "evidence_ids": [
+     "IMG_2343_f0019",
+     "IMG_2343_f0022",
+     "IMG_2343_f0028",
+     "windows_principal_facade"
+    ],
+    "guideline_ids": [
+     "windows_principal_facade"
+    ],
+    "impact": "high",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "E21-R1"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Verify and screen street-visible cooling or power equipment",
+    "problem": "10 of 37 frontage images were flagged for equipment (share 0.27), so the equipment_screened check fails. The control block scores higher at 0.381, so this is an area-wide pattern. Image review suggests some detections are false: in IMG_2362 the flagged item looks like orange barriers.",
+    "action": "Do a site check of the 10 flagged images. Enclose or louver any real condensers or generators facing the sidewalk, and add evergreen planting in front of them. Keep temporary barriers off the entrance plaza.",
+    "location": "Frontage faces where equipment was flagged, including the entrance plaza (IMG_2362)",
+    "evidence_ids": [
+     "IMG_2362",
+     "equipment_screened"
+    ],
+    "guideline_ids": [
+     "equipment_screened"
+    ],
+    "impact": "medium",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "E21-R2"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Soften the fenced edge and add seating at the pedestrian flow",
+    "problem": "Fence share on the frontage is 0.121 against 0.072 on the control. One frame reaches 0.699 at 75 m (IMG_2343_f0016). Only 1 person was seen sitting in the frontage zone (0.83 per 100 m), and 17.5 pedestrians per 100 m pass.",
+    "action": "Replace solid fencing with a see-through or low edge where security allows. Add benches and planting on the wide sidewalk or plaza steps so the many passers-by have a place to linger.",
+    "location": "Fenced stretch near 75 m of the walk and the entrance plaza",
+    "evidence_ids": [
+     "IMG_2343_f0016",
+     "IMG_2362",
+     "permeable_edge",
+     "public_life"
+    ],
+    "guideline_ids": [
+     "permeable_edge",
+     "public_life"
+    ],
+    "impact": "low",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "E21-R3"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "E21, Boramae is a mixed neighbour: the street is green and busy, but the frontage is mostly blank wall and sits 16 m from homes.",
+    "verdict": "mixed",
+    "summary": "E21 scores 53 on the Good Neighbor Score. Street life (1.0), greenery (0.78) and open edge (0.70) are strong. Active facade (0.17) and equipment (0.10) are weak. The frontage looks much like the neighbouring block: blank-wall ratio 0.834 against 0.829, so it does little worse than its surroundings, but it adds nothing either. The nearest home is 16.1 m away, against the 61 m Fairfax benchmark, and this can't be changed by design. Change the blank walls first, then check and screen the equipment.",
+    "findings": [
+     {
+      "text": "Frontage is 83% blank wall, up to 0.95–0.99 in frames at 90–135 m of the walk. The control block is almost the same (0.829).",
+      "evidence_ids": [
+       "IMG_2343_f0019",
+       "IMG_2343_f0022",
+       "IMG_2343_f0028",
+       "windows_principal_facade"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "10 of 37 frontage images were flagged for equipment (share 0.27), so the screening check fails. The control block is higher at 0.381. At least one detection (IMG_2362) looks like barriers, not machinery.",
+      "evidence_ids": [
+       "IMG_2362",
+       "equipment_screened"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The nearest residential building is 16.1 m away. 2 homes are within 61 m and 46 within 152 m. This fails the setback benchmark and makes edge quality matter more.",
+      "evidence_ids": [
+       "residential_setback"
+      ],
+      "kind": "context"
+     },
+     {
+      "text": "Greenery on the frontage is 0.235 against 0.185 on the control. Street trees and planting soften the wall in the images.",
+      "evidence_ids": [
+       "IMG_2343_f0028",
+       "IMG_2362",
+       "natural_screening"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "Pedestrian flow at the frontage (17.5 per 100 m) matches the control (17.2), so the site does not deter walking. Lingering is rare: 1 person sitting.",
+      "evidence_ids": [
+       "public_life"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "Fence share is 0.121 against 0.072 on the control, with one heavily fenced frame at 75 m.",
+      "evidence_ids": [
+       "IMG_2343_f0016",
+       "permeable_edge"
+      ],
+      "kind": "concern"
+     }
+    ],
+    "caveats": "The metrics come from automated segmentation of one short walk on one day (about 120 m of frontage). Counts are small. Equipment detection can give false hits, as in IMG_2362, so confirm on site. The guideline items are international benchmarks, not Korean law. The DC location is estimated, with a median error of 19 m."
+   },
+   "summary": {
+    "saved": true
+   }
+  }
+ ],
+ "usage": {
+  "input": 20514,
+  "output": 2902,
+  "cache_read": 12095,
+  "cache_write": 0
+ },
+ "est_cost_usd": 0.071
+}

@@ -1,0 +1,393 @@
+{
+ "site": "E28",
+ "question": "Is the data center at E28 (Hwagok) a good neighbor at street level? What should change first?",
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:48:59+00:00",
+ "brief": {
+  "headline": "E28, Hwagok is a mixed neighbour: its planted edge is good, but long blank walls face homes as close as 6 m.",
+  "verdict": "mixed",
+  "summary": "E28, Hwagok scores 54 out of 100. Its strongest part is greenery (0.89 on the score scale). Its weakest is active facade (0.14). The frontage is 86% blank wall versus 77% on the neighbour block. Pedestrian counts are lower at the frontage (10.0 per 100 m) than at the control (15.2). The nearest home is 5.8 m away, far inside the 61 m benchmark. Change the blank side-lane wall first, then confirm and screen any equipment. These figures come from automated segmentation of one short walk, so treat them as indicative.",
+  "findings": [
+   {
+    "text": "Blank wall is 86% on the frontage versus 77% on the neighbour block. Windows are 14% versus 23%. The checklist fails this item against the Loudoun/ULI benchmarks.",
+    "evidence_ids": [
+     "windows_principal_facade",
+     "IMG_2578_f0013"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The side lane runs along a long grey masonry wall at the pavement edge. Frames at 15–75 m are 95–98% blank.",
+    "evidence_ids": [
+     "IMG_2578_f0004",
+     "IMG_2578_f0007",
+     "IMG_2578_f0013",
+     "IMG_2578_f0016"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The nearest residential building is 5.8 m away, with 6 homes within 61 m. This fails the Fairfax 61 m benchmark. It is a benchmark, not Korean law.",
+    "evidence_ids": [
+     "residential_setback"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Equipment screening fails: 6 of 38 frontage images show equipment. Many detections in IMG_2581 are on neighbouring apartment balconies, so the count is probably overstated. It needs a field check.",
+    "evidence_ids": [
+     "equipment_screened",
+     "IMG_2581",
+     "IMG_2580"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Greenery is higher at the frontage (0.266) than at the control (0.188), and fence share is low (0.10). Both items pass.",
+    "evidence_ids": [
+     "natural_screening",
+     "permeable_edge",
+     "IMG_2591"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "There are fewer pedestrians at the frontage (10.0 per 100 m) than at the control (15.2), and nobody was seen sitting in either zone. The checklist rates this as watch.",
+    "evidence_ids": [
+     "public_life"
+    ],
+    "kind": "context"
+   }
+  ],
+  "caveats": "The data come from one short walk on one day (about 233 m of video, 31 people counted). The segmentation is automated and can misattribute objects, for example neighbours' AC units counted as equipment. The guidelines are international benchmarks, not Korean legal requirements. The control is the neighbour block, which is itself mostly blank wall."
+ },
+ "interventions": [
+  {
+   "id": "E28-R1",
+   "title": "Break up the blank wall on the narrow side lane",
+   "problem": "The frontage is 86% blank wall versus 77% on the neighbour block, with 14% windows versus 23%. Frames along the lane are 95–98% blank (IMG_2578_f0004, f0007, f0013, f0016). The walk there shows a long grey masonry wall at the pavement edge, and pedestrians there are 0.66 times the control rate.",
+   "action": "Add a planted strip or climbing-plant trellis, a mural or textured cladding, and lighting along the wall. Where the interior allows, add glazed openings or a lobby or display window. Start with the roughly 60–75 m stretch of the lane.",
+   "location": "Side-lane wall, walk 15–75 m of video IMG_2578 (dc_frontage)",
+   "evidence_ids": [
+    "IMG_2578_f0013",
+    "IMG_2578_f0007",
+    "IMG_2578_f0016",
+    "IMG_2586",
+    "windows_principal_facade"
+   ],
+   "guideline_ids": [
+    "windows_principal_facade"
+   ],
+   "impact": "high",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "E28-R2",
+   "title": "Verify and screen rooftop and ground equipment facing homes",
+   "problem": "The checklist fails equipment screening: 6 of 38 frontage images show equipment, and the equipment share is 0.158. IMG_2580 (15 detections), IMG_2581 (20) and IMG_2579 (4) have the highest counts. In IMG_2581 many red detections sit on neighbouring apartment balconies, so they are probably AC units on homes and not the data center. The count is therefore overstated and needs a field check. The nearest home is 5.8 m away.",
+   "action": "Do a field check to separate the data center's own units from neighbours' units. Enclose or louvre-screen any confirmed data center cooling or generator units, and check noise at the nearest homes.",
+   "location": "Frontage near IMG_2579–IMG_2581, the entrance and the residential edge",
+   "evidence_ids": [
+    "IMG_2580",
+    "IMG_2581",
+    "IMG_2579",
+    "equipment_screened",
+    "residential_setback"
+   ],
+   "guideline_ids": [
+    "equipment_screened",
+    "residential_setback"
+   ],
+   "impact": "medium",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "E28-R3",
+   "title": "Make the frontage a place to walk and pause",
+   "problem": "The frontage has 10.0 pedestrians per 100 m versus 15.2 at the control, and no one was seen sitting in either zone. The frontage has 2 images with a bench, versus 7 at the control. The sidewalk share is 0.103 versus 0.172.",
+   "action": "Widen or clear the sidewalk where possible, and add benches and lighting at the planted buffer and by the bus stop (30 m away). Keep the existing greenery, which is the site's strength.",
+   "location": "Main-road planted buffer and the entrance crossing, near IMG_2581 and IMG_2591",
+   "evidence_ids": [
+    "IMG_2591",
+    "IMG_2581",
+    "public_life"
+   ],
+   "guideline_ids": [
+    "public_life"
+   ],
+   "impact": "low",
+   "effort": "low",
+   "status": "proposed"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "equipment_screened",
+   "title": "Cooling and power equipment enclosed or screened from the street",
+   "source": "Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)",
+   "evidence": "Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator",
+   "value": 0.158,
+   "status": "fail",
+   "detail": "6 of 38 frontage images show equipment"
+  },
+  {
+   "id": "residential_setback",
+   "title": "Setback from residential property (Fairfax 200 ft / 61 m; Loudoun best practice 500 ft / 152 m)",
+   "source": "Fairfax County ZOA 2024; Loudoun County 15 Best Practices for Communities Considering Data Centers",
+   "evidence": "OSM distance from the data center footprint to the nearest residential building or zone",
+   "value": 5.8,
+   "status": "fail",
+   "detail": "nearest residential 5.8 m; 6 residential buildings within 61 m, 14 within 152 m"
+  },
+  {
+   "id": "windows_principal_facade",
+   "title": "Windows / active uses on principal facades instead of blank walls",
+   "source": "Loudoun County 15 Best Practices; ULI 2024",
+   "evidence": "Facade-weighted blank-wall ratio and window ratio on the data center frontage",
+   "value": 0.861,
+   "status": "fail",
+   "detail": "blank-wall ratio 0.861, window ratio 0.139 (control block 0.769)"
+  },
+  {
+   "id": "natural_screening",
+   "title": "Natural screening: street trees, hedges, landscaped buffer",
+   "source": "Loudoun County 15 Best Practices; Fairfax ZOA 2024 (landscaping and screening)",
+   "evidence": "Mean greenery share (trees + shrubs) in frontage images",
+   "value": 0.266,
+   "status": "pass",
+   "detail": "greenery share 0.266 (control 0.188)"
+  },
+  {
+   "id": "permeable_edge",
+   "title": "Avoid long fenced / walled edges facing the sidewalk",
+   "source": "ULI 2024 (site design and community integration)",
+   "evidence": "Fence and security-gate share of the street edge",
+   "value": 0.1,
+   "status": "pass",
+   "detail": "fence/gate share of street edge 0.1 (control 0.056)"
+  },
+  {
+   "id": "public_life",
+   "title": "People still walk and linger along the frontage",
+   "source": "Gehl Institute Public Life Data Protocol (method); compared with the neighbour block or opposite sidewalk",
+   "evidence": "Pedestrians met per 100 m walked and people sitting, data center frontage vs control",
+   "value": 10.0,
+   "status": "watch",
+   "detail": "10.0 pedestrians / 100 m at the frontage vs 15.2 at the control (ratio 0.66)"
+  },
+  {
+   "id": "transit_proximity",
+   "title": "Location relative to transit (Fairfax: within 1 mile of Metro needs extra review)",
+   "source": "Fairfax County ZOA 2024. Reported for context; Seoul's dense transit network makes this a weak criterion",
+   "evidence": "OSM distance to the nearest subway station",
+   "value": 607.3,
+   "status": "info",
+   "detail": "nearest subway 607.3 m"
+  }
+ ],
+ "trace": [
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "E28"
+   },
+   "summary": "{\"site\": \"E28\", \"area_en\": \"Hwagok\", \"area_ko\": \"화곡\", \"selection_note\": \"planted buffer on a major road\", \"good_neighbor_score\": 54, \"score_parts\": {\"active_facade\": 0.14, \"greenery\": 0.89, \"no_exposed_equipment\": 0.47, \"open_edge\": 0.75, \"street_life\": 0.67}, \"context\": {\"site\": \"E28\", \"dc_center\": {\"lat\": 37.555936, \"lon\": 126.850438}, \"dc_locate_method\": \"distance fit to field log (median error..."
+  },
+  {
+   "type": "tool",
+   "name": "check_guidelines",
+   "input": {
+    "site": "E28"
+   },
+   "summary": "[{\"id\": \"equipment_screened\", \"title\": \"Cooling and power equipment enclosed or screened from the street\", \"source\": \"Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)\", \"evidence\": \"Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator\", \"value\": 0.158, \"status\": \"fail\", \"detail\": \"6 o..."
+  },
+  {
+   "type": "tool",
+   "name": "compare_sides",
+   "input": {
+    "site": "E28"
+   },
+   "summary": "{\"site\": \"E28\", \"control\": \"neighbour\", \"metrics\": {\"blank_wall_ratio\": {\"dc_frontage\": 0.861, \"neighbour\": 0.769}, \"window_ratio\": {\"dc_frontage\": 0.139, \"neighbour\": 0.231}, \"fence_share\": {\"dc_frontage\": 0.1, \"neighbour\": 0.056}, \"greenery\": {\"dc_frontage\": 0.266, \"neighbour\": 0.188}, \"equipment_share\": {\"dc_frontage\": 0.158, \"neighbour\": 0.286}, \"n_images\": {\"dc_frontage\": 38, \"neighbour\": 35}..."
+  },
+  {
+   "type": "tool",
+   "name": "list_evidence",
+   "input": {
+    "site": "E28",
+    "sort": "blank_wall_ratio"
+   },
+   "summary": "[{\"id\": \"IMG_2586\", \"kind\": \"photo\", \"zone\": \"dc_frontage\", \"walk_m\": null, \"blank_wall_ratio\": 1.0, \"window_ratio\": 0.0, \"fence_share\": 0.0, \"greenery\": 0.3168, \"equipment_count\": 0, \"people_count\": 0}, {\"id\": \"IMG_2566_f0001\", \"kind\": \"frame\", \"zone\": \"neighbour\", \"walk_m\": 0.0, \"blank_wall_ratio\": 0.99, \"window_ratio\": 0.01, \"fence_share\": 0.0, \"greenery\": 0.0839, \"equipment_count\": 0, \"people_..."
+  },
+  {
+   "type": "note",
+   "text": "Let me confirm the equipment and blank wall images."
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E28",
+    "image_id": "IMG_2581"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "E28",
+    "image_id": "IMG_2578_f0013"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Break up the blank wall on the narrow side lane",
+    "problem": "The frontage is 86% blank wall versus 77% on the neighbour block, with 14% windows versus 23%. Frames along the lane are 95–98% blank (IMG_2578_f0004, f0007, f0013, f0016). The walk there shows a long grey masonry wall at the pavement edge, and pedestrians there are 0.66 times the control rate.",
+    "action": "Add a planted strip or climbing-plant trellis, a mural or textured cladding, and lighting along the wall. Where the interior allows, add glazed openings or a lobby or display window. Start with the roughly 60–75 m stretch of the lane.",
+    "location": "Side-lane wall, walk 15–75 m of video IMG_2578 (dc_frontage)",
+    "evidence_ids": [
+     "IMG_2578_f0013",
+     "IMG_2578_f0007",
+     "IMG_2578_f0016",
+     "IMG_2586",
+     "windows_principal_facade"
+    ],
+    "guideline_ids": [
+     "windows_principal_facade"
+    ],
+    "impact": "high",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "E28-R1"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Verify and screen rooftop and ground equipment facing homes",
+    "problem": "The checklist fails equipment screening: 6 of 38 frontage images show equipment, and the equipment share is 0.158. IMG_2580 (15 detections), IMG_2581 (20) and IMG_2579 (4) have the highest counts. In IMG_2581 many red detections sit on neighbouring apartment balconies, so they are probably AC units on homes and not the data center. The count is therefore overstated and needs a field check. The nearest home is 5.8 m away.",
+    "action": "Do a field check to separate the data center's own units from neighbours' units. Enclose or louvre-screen any confirmed data center cooling or generator units, and check noise at the nearest homes.",
+    "location": "Frontage near IMG_2579–IMG_2581, the entrance and the residential edge",
+    "evidence_ids": [
+     "IMG_2580",
+     "IMG_2581",
+     "IMG_2579",
+     "equipment_screened",
+     "residential_setback"
+    ],
+    "guideline_ids": [
+     "equipment_screened",
+     "residential_setback"
+    ],
+    "impact": "medium",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "E28-R2"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Make the frontage a place to walk and pause",
+    "problem": "The frontage has 10.0 pedestrians per 100 m versus 15.2 at the control, and no one was seen sitting in either zone. The frontage has 2 images with a bench, versus 7 at the control. The sidewalk share is 0.103 versus 0.172.",
+    "action": "Widen or clear the sidewalk where possible, and add benches and lighting at the planted buffer and by the bus stop (30 m away). Keep the existing greenery, which is the site's strength.",
+    "location": "Main-road planted buffer and the entrance crossing, near IMG_2581 and IMG_2591",
+    "evidence_ids": [
+     "IMG_2591",
+     "IMG_2581",
+     "public_life"
+    ],
+    "guideline_ids": [
+     "public_life"
+    ],
+    "impact": "low",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "E28-R3"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "E28, Hwagok is a mixed neighbour: its planted edge is good, but long blank walls face homes as close as 6 m.",
+    "verdict": "mixed",
+    "summary": "E28, Hwagok scores 54 out of 100. Its strongest part is greenery (0.89 on the score scale). Its weakest is active facade (0.14). The frontage is 86% blank wall versus 77% on the neighbour block. Pedestrian counts are lower at the frontage (10.0 per 100 m) than at the control (15.2). The nearest home is 5.8 m away, far inside the 61 m benchmark. Change the blank side-lane wall first, then confirm and screen any equipment. These figures come from automated segmentation of one short walk, so treat them as indicative.",
+    "findings": [
+     {
+      "text": "Blank wall is 86% on the frontage versus 77% on the neighbour block. Windows are 14% versus 23%. The checklist fails this item against the Loudoun/ULI benchmarks.",
+      "evidence_ids": [
+       "windows_principal_facade",
+       "IMG_2578_f0013"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The side lane runs along a long grey masonry wall at the pavement edge. Frames at 15–75 m are 95–98% blank.",
+      "evidence_ids": [
+       "IMG_2578_f0004",
+       "IMG_2578_f0007",
+       "IMG_2578_f0013",
+       "IMG_2578_f0016"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The nearest residential building is 5.8 m away, with 6 homes within 61 m. This fails the Fairfax 61 m benchmark. It is a benchmark, not Korean law.",
+      "evidence_ids": [
+       "residential_setback"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Equipment screening fails: 6 of 38 frontage images show equipment. Many detections in IMG_2581 are on neighbouring apartment balconies, so the count is probably overstated. It needs a field check.",
+      "evidence_ids": [
+       "equipment_screened",
+       "IMG_2581",
+       "IMG_2580"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Greenery is higher at the frontage (0.266) than at the control (0.188), and fence share is low (0.10). Both items pass.",
+      "evidence_ids": [
+       "natural_screening",
+       "permeable_edge",
+       "IMG_2591"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "There are fewer pedestrians at the frontage (10.0 per 100 m) than at the control (15.2), and nobody was seen sitting in either zone. The checklist rates this as watch.",
+      "evidence_ids": [
+       "public_life"
+      ],
+      "kind": "context"
+     }
+    ],
+    "caveats": "The data come from one short walk on one day (about 233 m of video, 31 people counted). The segmentation is automated and can misattribute objects, for example neighbours' AC units counted as equipment. The guidelines are international benchmarks, not Korean legal requirements. The control is the neighbour block, which is itself mostly blank wall."
+   },
+   "summary": {
+    "saved": true
+   }
+  }
+ ],
+ "usage": {
+  "input": 21130,
+  "output": 3039,
+  "cache_read": 9676,
+  "cache_write": 0
+ },
+ "est_cost_usd": 0.074
+}

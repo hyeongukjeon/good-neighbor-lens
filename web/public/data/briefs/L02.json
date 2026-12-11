@@ -1,0 +1,404 @@
+{
+ "site": "L02",
+ "question": "Is the data center at L02 (Yangpyeong) a good neighbor at street level? What should change first?",
+ "model": "claude-sonnet-5-5",
+ "generated_at": "2026-12-11T17:48:12+00:00",
+ "brief": {
+  "headline": "L02, Yangpyeong is a mixed-to-weak street neighbour (score 41/100): its frontage is more open than the adjoining block, but it has long blank stretches, exposed equipment and a short setback from homes.",
+  "verdict": "mixed",
+  "summary": "The frontage has a blank-wall ratio of 0.69, compared with 0.87 on the neighbour block, and a window ratio of 0.31 against 0.13. The weak points are the exposed equipment (share 0.226, which fails the checklist and sits at the 10-site median), the nearest home at 45.8 m (the benchmark is 61 m), and fewer pedestrians than the control (5.8 against 7.7 per 100 m). The worst blank stretch is at the start of the walk, where the wall is nearly solid, so that is the first thing to change. After that, screen the equipment and thicken the planting. These are benchmarks from other jurisdictions, not Korean legal requirements.",
+  "findings": [
+   {
+    "text": "The frontage is more active than the neighbour block. Blank-wall ratio is 0.69 against 0.867, and window ratio is 0.31 against 0.133. Several frames show windowed, active frontage (IMG_2271, IMG_2270, IMG_2269).",
+    "evidence_ids": [
+     "IMG_2271",
+     "IMG_2270",
+     "IMG_2269",
+     "windows_principal_facade"
+    ],
+    "kind": "strength"
+   },
+   {
+    "text": "Some stretches are nearly solid wall (0.96–0.998 blank). The one at the start of the walk is the worst, and it sits beside benches.",
+    "evidence_ids": [
+     "IMG_2273_f0001",
+     "IMG_2273_f0007",
+     "IMG_2286",
+     "IMG_2295"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Visible equipment fails the checklist. It shows in 14 of 62 frontage images (0.226, against 0.175 at the control). L02 is at the 10-site median, and 5 sites do better.",
+    "evidence_ids": [
+     "equipment_screened",
+     "IMG_2273_f0007"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "The nearest home is 45.8 m away, inside the 61 m benchmark. 8 homes lie within 152 m, and a school is 216 m away.",
+    "evidence_ids": [
+     "residential_setback"
+    ],
+    "kind": "context"
+   },
+   {
+    "text": "Greenery on the frontage (0.131) is only slightly above the control (0.110). Fence share is 0.104, with peaks of 0.25–0.30. There is a good tree-lined stretch with planting at the corner.",
+    "evidence_ids": [
+     "natural_screening",
+     "permeable_edge",
+     "IMG_2294",
+     "IMG_2295"
+    ],
+    "kind": "concern"
+   },
+   {
+    "text": "Fewer people walk the frontage than the control (5.8 against 7.7 per 100 m), but more sit there (1.05 against 0.43 per 100 m). The benches help.",
+    "evidence_ids": [
+     "public_life",
+     "IMG_2273_f0007"
+    ],
+    "kind": "context"
+   }
+  ],
+  "caveats": "The metrics come from automated segmentation of one short walk (about 430 m) on one day. The pedestrian counts are small (30 people in total). In the images I viewed, the overlay did not clearly mark equipment, so the equipment figure needs a site check. The control is the neighbour block, which is itself very blank."
+ },
+ "interventions": [
+  {
+   "id": "L02-R1",
+   "title": "Activate the blank wall at the start of the walk (0–30 m)",
+   "problem": "Frontage frames at the start of the walk are almost fully blank (blank-wall 0.96 in IMG_2273_f0001 and IMG_2273_f0007, 0.97 in IMG_2286, 0.998 in IMG_2295). The frontage average is 0.69, so these are the worst stretches. In IMG_2273_f0007 a long grey panel wall runs along the benches.",
+   "action": "Add a green wall or planted trellis, a mural, or a shallow display or community-use window band along the lowest 3 m of the panel wall. Keep the existing benches and add planters.",
+   "location": "Frontage face at the start of the walk (0–30 m), plus the tower base seen in IMG_2295",
+   "evidence_ids": [
+    "IMG_2273_f0001",
+    "IMG_2273_f0007",
+    "IMG_2286",
+    "IMG_2295"
+   ],
+   "guideline_ids": [
+    "windows_principal_facade"
+   ],
+   "impact": "high",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "L02-R2",
+   "title": "Screen visible equipment along the street edge",
+   "problem": "Equipment appears in 14 of 62 frontage images (share 0.226, against 0.175 on the neighbour block). L02 sits exactly at the 10-site median, and 5 sites score better. The checklist item equipment_screened fails. The densest frame is IMG_2273_f0007 (2 detections). In that image the overlay did not clearly show cooling units, so check on site what was detected.",
+   "action": "Audit the 14 flagged frames on site. Then enclose or screen street-visible units with louvred panels or an evergreen hedge, and relocate any units to the roof or the rear where possible.",
+   "location": "Frontage stretch around IMG_2273_f0007 (about 30 m) and the other flagged frames",
+   "evidence_ids": [
+    "IMG_2273_f0007",
+    "IMG_2290"
+   ],
+   "guideline_ids": [
+    "equipment_screened"
+   ],
+   "impact": "medium",
+   "effort": "medium",
+   "status": "proposed"
+  },
+  {
+   "id": "L02-R3",
+   "title": "Thicken the planted buffer and soften fenced stretches near homes",
+   "problem": "Greenery is 0.131 on the frontage, only slightly above the control's 0.110. Fence share is 0.104, with peaks of 0.25–0.30 (IMG_2267_f0032, IMG_2267_f0035, IMG_2294). The nearest home is 45.8 m away, inside the 61 m benchmark, and pedestrian flow is 5.8 per 100 m against 7.7 at the control.",
+   "action": "Extend the street-tree and shrub strip seen in IMG_2295 along the fenced stretches. Use layered planting in front of the fences, and replace solid fencing with see-through fencing where security allows.",
+   "location": "Fenced stretch at about 155–170 m of the walk, and the frontage side closest to the residential building",
+   "evidence_ids": [
+    "IMG_2267_f0032",
+    "IMG_2267_f0035",
+    "IMG_2294",
+    "IMG_2295"
+   ],
+   "guideline_ids": [
+    "natural_screening",
+    "permeable_edge",
+    "residential_setback"
+   ],
+   "impact": "medium",
+   "effort": "low",
+   "status": "proposed"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "equipment_screened",
+   "title": "Cooling and power equipment enclosed or screened from the street",
+   "source": "Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)",
+   "evidence": "Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator",
+   "value": 0.226,
+   "status": "fail",
+   "detail": "14 of 62 frontage images show equipment"
+  },
+  {
+   "id": "residential_setback",
+   "title": "Setback from residential property (Fairfax 200 ft / 61 m; Loudoun best practice 500 ft / 152 m)",
+   "source": "Fairfax County ZOA 2024; Loudoun County 15 Best Practices for Communities Considering Data Centers",
+   "evidence": "OSM distance from the data center footprint to the nearest residential building or zone",
+   "value": 45.8,
+   "status": "fail",
+   "detail": "nearest residential 45.8 m; 1 residential buildings within 61 m, 8 within 152 m"
+  },
+  {
+   "id": "windows_principal_facade",
+   "title": "Windows / active uses on principal facades instead of blank walls",
+   "source": "Loudoun County 15 Best Practices; ULI 2024",
+   "evidence": "Facade-weighted blank-wall ratio and window ratio on the data center frontage",
+   "value": 0.69,
+   "status": "watch",
+   "detail": "blank-wall ratio 0.69, window ratio 0.31 (control block 0.867)"
+  },
+  {
+   "id": "natural_screening",
+   "title": "Natural screening: street trees, hedges, landscaped buffer",
+   "source": "Loudoun County 15 Best Practices; Fairfax ZOA 2024 (landscaping and screening)",
+   "evidence": "Mean greenery share (trees + shrubs) in frontage images",
+   "value": 0.131,
+   "status": "watch",
+   "detail": "greenery share 0.131 (control 0.11)"
+  },
+  {
+   "id": "permeable_edge",
+   "title": "Avoid long fenced / walled edges facing the sidewalk",
+   "source": "ULI 2024 (site design and community integration)",
+   "evidence": "Fence and security-gate share of the street edge",
+   "value": 0.104,
+   "status": "watch",
+   "detail": "fence/gate share of street edge 0.104 (control 0.082)"
+  },
+  {
+   "id": "public_life",
+   "title": "People still walk and linger along the frontage",
+   "source": "Gehl Institute Public Life Data Protocol (method); compared with the neighbour block or opposite sidewalk",
+   "evidence": "Pedestrians met per 100 m walked and people sitting, data center frontage vs control",
+   "value": 5.8,
+   "status": "watch",
+   "detail": "5.8 pedestrians / 100 m at the frontage vs 7.7 at the control (ratio 0.75)"
+  },
+  {
+   "id": "transit_proximity",
+   "title": "Location relative to transit (Fairfax: within 1 mile of Metro needs extra review)",
+   "source": "Fairfax County ZOA 2024. Reported for context; Seoul's dense transit network makes this a weak criterion",
+   "evidence": "OSM distance to the nearest subway station",
+   "value": 413.5,
+   "status": "info",
+   "detail": "nearest subway 413.5 m"
+  }
+ ],
+ "trace": [
+  {
+   "type": "tool",
+   "name": "get_site_summary",
+   "input": {
+    "site": "L02"
+   },
+   "summary": "{\"site\": \"L02\", \"area_en\": \"Yangpyeong\", \"area_ko\": \"양평\", \"selection_note\": \"closed frontage vs neighbours\", \"good_neighbor_score\": 41, \"score_parts\": {\"active_facade\": 0.31, \"greenery\": 0.44, \"no_exposed_equipment\": 0.25, \"open_edge\": 0.74, \"street_life\": 0.39}, \"context\": {\"site\": \"L02\", \"dc_center\": {\"lat\": 37.529847, \"lon\": 126.893783}, \"dc_locate_method\": \"distance fit to field log (median er..."
+  },
+  {
+   "type": "tool",
+   "name": "check_guidelines",
+   "input": {
+    "site": "L02"
+   },
+   "summary": "[{\"id\": \"equipment_screened\", \"title\": \"Cooling and power equipment enclosed or screened from the street\", \"source\": \"Fairfax County Zoning Ordinance Amendment on data centers (2024); ULI Local Guidelines for Data Center Development (2024)\", \"evidence\": \"Share of street images where SAM 3 finds a visible outdoor AC unit, cooling tower or generator\", \"value\": 0.226, \"status\": \"fail\", \"detail\": \"14 ..."
+  },
+  {
+   "type": "tool",
+   "name": "compare_sides",
+   "input": {
+    "site": "L02"
+   },
+   "summary": "{\"site\": \"L02\", \"control\": \"neighbour\", \"metrics\": {\"blank_wall_ratio\": {\"dc_frontage\": 0.69, \"neighbour\": 0.867}, \"window_ratio\": {\"dc_frontage\": 0.31, \"neighbour\": 0.133}, \"fence_share\": {\"dc_frontage\": 0.104, \"neighbour\": 0.082}, \"greenery\": {\"dc_frontage\": 0.131, \"neighbour\": 0.11}, \"equipment_share\": {\"dc_frontage\": 0.226, \"neighbour\": 0.175}, \"n_images\": {\"dc_frontage\": 62, \"neighbour\": 63},..."
+  },
+  {
+   "type": "note",
+   "text": "Equipment is the main issue. I'll pull the evidence images."
+  },
+  {
+   "type": "tool",
+   "name": "list_evidence",
+   "input": {
+    "site": "L02",
+    "zone": "dc_frontage",
+    "sort": "equipment_count"
+   },
+   "summary": "[{\"id\": \"IMG_2273_f0007\", \"kind\": \"frame\", \"zone\": \"dc_frontage\", \"walk_m\": 30.0, \"blank_wall_ratio\": 0.961, \"window_ratio\": 0.039, \"fence_share\": 0.06, \"greenery\": 0.0334, \"equipment_count\": 2, \"people_count\": 1}, {\"id\": \"IMG_2290\", \"kind\": \"photo\", \"zone\": \"dc_frontage\", \"walk_m\": null, \"blank_wall_ratio\": 0.924, \"window_ratio\": 0.076, \"fence_share\": 0.099, \"greenery\": 0.2787, \"equipment_count\":..."
+  },
+  {
+   "type": "tool",
+   "name": "rank_sites",
+   "input": {
+    "metric": "equipment_share"
+   },
+   "summary": "{\"metric\": \"equipment_share\", \"best_first\": [{\"site\": \"E17\", \"area\": \"Sangam\", \"value\": 0.049}, {\"site\": \"L05\", \"area\": \"Sangam\", \"value\": 0.054}, {\"site\": \"L19\", \"area\": \"Mokdong\", \"value\": 0.117}, {\"site\": \"L21\", \"area\": \"Yangjae\", \"value\": 0.128}, {\"site\": \"E28\", \"area\": \"Hwagok\", \"value\": 0.158}, {\"site\": \"L02\", \"area\": \"Yangpyeong\", \"value\": 0.226}, {\"site\": \"E21\", \"area\": \"Boramae\", \"value\":..."
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "L02",
+    "image_id": "IMG_2273_f0007"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "view_image",
+   "input": {
+    "site": "L02",
+    "image_id": "IMG_2295"
+   },
+   "summary": "[image]"
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Activate the blank wall at the start of the walk (0–30 m)",
+    "problem": "Frontage frames at the start of the walk are almost fully blank (blank-wall 0.96 in IMG_2273_f0001 and IMG_2273_f0007, 0.97 in IMG_2286, 0.998 in IMG_2295). The frontage average is 0.69, so these are the worst stretches. In IMG_2273_f0007 a long grey panel wall runs along the benches.",
+    "action": "Add a green wall or planted trellis, a mural, or a shallow display or community-use window band along the lowest 3 m of the panel wall. Keep the existing benches and add planters.",
+    "location": "Frontage face at the start of the walk (0–30 m), plus the tower base seen in IMG_2295",
+    "evidence_ids": [
+     "IMG_2273_f0001",
+     "IMG_2273_f0007",
+     "IMG_2286",
+     "IMG_2295"
+    ],
+    "guideline_ids": [
+     "windows_principal_facade"
+    ],
+    "impact": "high",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "L02-R1"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Screen visible equipment along the street edge",
+    "problem": "Equipment appears in 14 of 62 frontage images (share 0.226, against 0.175 on the neighbour block). L02 sits exactly at the 10-site median, and 5 sites score better. The checklist item equipment_screened fails. The densest frame is IMG_2273_f0007 (2 detections). In that image the overlay did not clearly show cooling units, so check on site what was detected.",
+    "action": "Audit the 14 flagged frames on site. Then enclose or screen street-visible units with louvred panels or an evergreen hedge, and relocate any units to the roof or the rear where possible.",
+    "location": "Frontage stretch around IMG_2273_f0007 (about 30 m) and the other flagged frames",
+    "evidence_ids": [
+     "IMG_2273_f0007",
+     "IMG_2290"
+    ],
+    "guideline_ids": [
+     "equipment_screened"
+    ],
+    "impact": "medium",
+    "effort": "medium"
+   },
+   "summary": {
+    "recorded": "L02-R2"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "propose_intervention",
+   "input": {
+    "title": "Thicken the planted buffer and soften fenced stretches near homes",
+    "problem": "Greenery is 0.131 on the frontage, only slightly above the control's 0.110. Fence share is 0.104, with peaks of 0.25–0.30 (IMG_2267_f0032, IMG_2267_f0035, IMG_2294). The nearest home is 45.8 m away, inside the 61 m benchmark, and pedestrian flow is 5.8 per 100 m against 7.7 at the control.",
+    "action": "Extend the street-tree and shrub strip seen in IMG_2295 along the fenced stretches. Use layered planting in front of the fences, and replace solid fencing with see-through fencing where security allows.",
+    "location": "Fenced stretch at about 155–170 m of the walk, and the frontage side closest to the residential building",
+    "evidence_ids": [
+     "IMG_2267_f0032",
+     "IMG_2267_f0035",
+     "IMG_2294",
+     "IMG_2295"
+    ],
+    "guideline_ids": [
+     "natural_screening",
+     "permeable_edge",
+     "residential_setback"
+    ],
+    "impact": "medium",
+    "effort": "low"
+   },
+   "summary": {
+    "recorded": "L02-R3"
+   }
+  },
+  {
+   "type": "tool",
+   "name": "write_brief",
+   "input": {
+    "headline": "L02, Yangpyeong is a mixed-to-weak street neighbour (score 41/100): its frontage is more open than the adjoining block, but it has long blank stretches, exposed equipment and a short setback from homes.",
+    "verdict": "mixed",
+    "summary": "The frontage has a blank-wall ratio of 0.69, compared with 0.87 on the neighbour block, and a window ratio of 0.31 against 0.13. The weak points are the exposed equipment (share 0.226, which fails the checklist and sits at the 10-site median), the nearest home at 45.8 m (the benchmark is 61 m), and fewer pedestrians than the control (5.8 against 7.7 per 100 m). The worst blank stretch is at the start of the walk, where the wall is nearly solid, so that is the first thing to change. After that, screen the equipment and thicken the planting. These are benchmarks from other jurisdictions, not Korean legal requirements.",
+    "findings": [
+     {
+      "text": "The frontage is more active than the neighbour block. Blank-wall ratio is 0.69 against 0.867, and window ratio is 0.31 against 0.133. Several frames show windowed, active frontage (IMG_2271, IMG_2270, IMG_2269).",
+      "evidence_ids": [
+       "IMG_2271",
+       "IMG_2270",
+       "IMG_2269",
+       "windows_principal_facade"
+      ],
+      "kind": "strength"
+     },
+     {
+      "text": "Some stretches are nearly solid wall (0.96–0.998 blank). The one at the start of the walk is the worst, and it sits beside benches.",
+      "evidence_ids": [
+       "IMG_2273_f0001",
+       "IMG_2273_f0007",
+       "IMG_2286",
+       "IMG_2295"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Visible equipment fails the checklist. It shows in 14 of 62 frontage images (0.226, against 0.175 at the control). L02 is at the 10-site median, and 5 sites do better.",
+      "evidence_ids": [
+       "equipment_screened",
+       "IMG_2273_f0007"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "The nearest home is 45.8 m away, inside the 61 m benchmark. 8 homes lie within 152 m, and a school is 216 m away.",
+      "evidence_ids": [
+       "residential_setback"
+      ],
+      "kind": "context"
+     },
+     {
+      "text": "Greenery on the frontage (0.131) is only slightly above the control (0.110). Fence share is 0.104, with peaks of 0.25–0.30. There is a good tree-lined stretch with planting at the corner.",
+      "evidence_ids": [
+       "natural_screening",
+       "permeable_edge",
+       "IMG_2294",
+       "IMG_2295"
+      ],
+      "kind": "concern"
+     },
+     {
+      "text": "Fewer people walk the frontage than the control (5.8 against 7.7 per 100 m), but more sit there (1.05 against 0.43 per 100 m). The benches help.",
+      "evidence_ids": [
+       "public_life",
+       "IMG_2273_f0007"
+      ],
+      "kind": "context"
+     }
+    ],
+    "caveats": "The metrics come from automated segmentation of one short walk (about 430 m) on one day. The pedestrian counts are small (30 people in total). In the images I viewed, the overlay did not clearly mark equipment, so the equipment figure needs a site check. The control is the neighbour block, which is itself very blank."
+   },
+   "summary": {
+    "saved": true
+   }
+  }
+ ],
+ "usage": {
+  "input": 26989,
+  "output": 3280,
+  "cache_read": 12095,
+  "cache_write": 0
+ },
+ "est_cost_usd": 0.088
+}

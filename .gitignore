@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# raw data and heavy caches (never public)
+/data/
+cache/
+*.MOV
+*.mov
+*.mp4
+*.safetensors
+*.pt
+*.pth
+weights/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# web
+web/node_modules/
+web/dist/
+web/.vercel/
+.vercel/
+
+# local-only outputs (unblurred or raw-derived)
+outputs/private/
+
+# local notes
+MORNING_NOTES.md
+outputs/*.png
+outputs/*.pdf
+
