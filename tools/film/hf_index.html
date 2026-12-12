@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/data.js"></script>
+<style>
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("assets/fonts/mono.woff2") format("woff2"); font-weight: 100 800; }
+:root { --neon: #ff4e00; --ink: #121617; --ink2: #5d6466; --paper: rgba(250, 250, 248, 0.64); --grey: #9aa1a4; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e9e9e6; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink); }
+.clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+video.clip { object-fit: cover; }
+#ov, #svg, #flash, #cap-wrap, #brand { position: absolute; inset: 0; pointer-events: none; }
+#svg { width: 1920px; height: 1080px; overflow: visible; }
+#flash { background: #fbfbf9; opacity: 0; }
+
+.glass { position: absolute; background: var(--paper); backdrop-filter: blur(16px) saturate(1.15); -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border: 2px solid var(--neon); border-radius: 16px; padding: 20px 24px 22px;
+  box-shadow: 0 0 0 1px rgba(255, 78, 0, .18), 0 0 18px rgba(255, 78, 0, .55), 0 0 54px rgba(255, 78, 0, .22), inset 0 0 22px rgba(255, 255, 255, .55);
+  transform-origin: 0 0; opacity: 0; }
+.glass.grey { border-color: rgba(120, 128, 132, .55); box-shadow: 0 10px 40px rgba(20, 30, 30, .12), inset 0 0 22px rgba(255, 255, 255, .55); }
+.eyebrow { font: 600 13px/1.2 "Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.eyebrow b { color: #cc3d00; font-weight: 700; }
+.h1 { font-weight: 750; font-size: 34px; letter-spacing: -.02em; line-height: 1.1; margin-top: 8px; }
+.sub { font-size: 17px; color: var(--ink2); margin-top: 6px; line-height: 1.35; }
+.row { margin-top: 18px; }
+.row .lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 600; }
+.row .lbl small { font: 500 12px "Mono", monospace; color: var(--ink2); letter-spacing: .04em; }
+.num { font: 600 44px/1 "Mono", monospace; letter-spacing: -.03em; }
+.num.neon { color: var(--neon); text-shadow: 0 0 14px rgba(255, 78, 0, .55); }
+.num.grey { color: #2b3133; }
+.track { position: relative; height: 16px; border-radius: 8px; background: rgba(200, 202, 200, .55); margin-top: 8px; overflow: visible; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; }
+.fill.neon { background: linear-gradient(90deg, #ff3d00, #ff6a1a); box-shadow: 0 0 12px rgba(255, 78, 0, .8), 0 0 28px rgba(255, 78, 0, .35); }
+.fill.grey { background: #aeb4b6; }
+.chip { position: absolute; padding: 6px 11px; border-radius: 10px; background: rgba(250, 250, 248, .78); backdrop-filter: blur(8px);
+  border: 1.5px solid var(--neon); box-shadow: 0 0 12px rgba(255, 78, 0, .45); font: 600 15px "Mono", monospace; white-space: nowrap;
+  transform: translate(-50%, -100%); opacity: 0; }
+.chip span { color: var(--ink2); font-weight: 500; }
+.chip.grey { border-color: rgba(110, 118, 122, .6); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+.stat { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(0, 0, 0, .08); }
+.stat:first-of-type { border-top: 0; }
+.stat .k { font-size: 18px; font-weight: 600; }
+.stat .k small { display: block; font: 500 12px "Mono", monospace; color: var(--ink2); margin-top: 2px; letter-spacing: .04em; }
+.thumb { position: absolute; width: 300px; border-radius: 12px; overflow: hidden; background: #fff; border: 2px solid var(--neon);
+  box-shadow: 0 0 16px rgba(255, 78, 0, .5), 0 12px 30px rgba(0, 0, 0, .18); opacity: 0; transform-origin: 50% 50%; }
+.thumb.grey { border-color: #fff; box-shadow: 0 12px 30px rgba(0, 0, 0, .2); }
+.thumb img { display: block; width: 100%; height: 169px; object-fit: cover; }
+.thumb div { font: 600 12px "Mono", monospace; padding: 7px 10px; color: var(--ink2); letter-spacing: .03em; }
+.prompt { display: inline-block; margin: 6px 6px 0 0; padding: 5px 10px; border-radius: 8px; font: 600 15px "Mono", monospace; background: rgba(255, 255, 255, .7); border: 1.5px solid; opacity: 0; }
+.pill { display: inline-block; min-width: 64px; text-align: center; padding: 4px 9px; border-radius: 7px; font: 700 12px "Mono", monospace; letter-spacing: .06em; }
+.pill.pass { background: #2f8f6b; color: #fff; } .pill.watch { background: #e0a020; color: #fff; }
+.pill.fail { background: var(--neon); color: #fff; box-shadow: 0 0 10px rgba(255, 78, 0, .6); } .pill.info { background: #c9cdcf; color: #333; }
+.chk { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid rgba(0, 0, 0, .07); font-size: 17px; font-weight: 600; opacity: 0; }
+.tool { font: 500 17px/1.55 "Mono", monospace; white-space: nowrap; opacity: 0; }
+.tool b { color: #c23a00; font-weight: 700; }
+.tool i { color: #237a5b; font-style: normal; margin-left: 8px; }
+.rec { margin-top: 12px; padding: 12px 14px; border-radius: 11px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(0, 0, 0, .08); opacity: 0; position: relative; }
+.rec .t { font-size: 18px; font-weight: 700; padding-right: 150px; }
+.rec .m { font: 500 12px "Mono", monospace; color: var(--ink2); margin-top: 4px; letter-spacing: .04em; }
+.stamp { position: absolute; right: 12px; top: 50%; transform: translateY(-50%) scale(1.6); padding: 6px 11px; border-radius: 8px; font: 700 14px "Mono", monospace; opacity: 0; }
+.stamp.ok { color: #fff; background: #2f8f6b; } .stamp.ed { color: #fff; background: #3b6fd8; }
+.rank { display: grid; grid-template-columns: 28px 64px 1fr 150px 44px; align-items: center; gap: 8px; padding: 5px 0; font-size: 16px; font-weight: 600; opacity: 0; }
+.rank .n { font: 600 13px "Mono", monospace; color: var(--ink2); }
+.rank .c { font: 700 15px "Mono", monospace; }
+.rank .bar { height: 8px; border-radius: 4px; background: rgba(200, 202, 200, .6); position: relative; }
+.rank .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.rank .s { font: 700 16px "Mono", monospace; text-align: right; }
+#cap-wrap { display: flex; justify-content: center; align-items: flex-end; padding-bottom: 46px; }
+#cap { max-width: 1240px; text-align: center; font-size: 27px; font-weight: 550; line-height: 1.35; color: #fff; padding: 9px 20px; border-radius: 12px;
+  background: rgba(18, 24, 24, .58); backdrop-filter: blur(6px); opacity: 0; }
+#brand { padding: 34px 44px; font: 600 14px "Mono", monospace; letter-spacing: .12em; color: rgba(18, 22, 23, .62); text-transform: uppercase; display: flex; justify-content: flex-end; opacity: 0; }
+#brand b { color: var(--neon); margin-right: 8px; }
+.title-xl { font-weight: 800; font-size: 76px; letter-spacing: -.035em; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1920" data-height="1080">
+<!--CLIPS-->
+  <div id="ov"></div>
+  <svg id="svg" viewBox="0 0 1920 1080"></svg>
+  <div id="brand"><b>●</b>Good Neighbor Lens · Seoul data center street audit</div>
+  <div id="cap-wrap"><div id="cap"></div></div>
+  <div id="flash"></div>
+</div>
+<script>
+const F = window.FILM, TOTAL = F.timeline.total;
+const SH = Object.fromEntries(F.timeline.shots.map((s) => [s.id, s]));
+const ov = document.getElementById("ov"), svg = document.getElementById("svg");
+const NS = "http://www.w3.org/2000/svg";
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const pr = (t, t0, d) => clamp((t - t0) / d);
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const items = [];
+function el(tag, cls, html, parent = ov) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; }
+function sv(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+function A(shot, name, lt) {
+  const a = F.anchors[shot]; if (!a) return [960, 540, 0];
+  const f = clamp(lt * a.fps, 0, a.frames.length - 1), i = Math.floor(f), j = Math.min(i + 1, a.frames.length - 1), k = f - i;
+  const p = a.frames[i][name], q = a.frames[j][name]; if (!p) return [960, 540, 0];
+  return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2]];
+}
+function scene(id, fn) { items.push({ id, fn }); }
+// place point labels without overlaps: lower labels first, push a label up until it is clear
+function declutter(list) {
+  const placed = [];
+  list.filter((c) => c.vis).sort((a, b) => b.y - a.y).forEach((c) => {
+    const w = c.el.offsetWidth || 150, h = 34;
+    let y = c.y;
+    for (let k = 0; k < 8; k++) {
+      const hit = placed.some((p) => Math.abs(p.x - c.x) < (p.w + w) / 2 + 6 && Math.abs(p.y - y) < h);
+      if (!hit) break; y -= h + 2;
+    }
+    placed.push({ x: c.x, y, w }); c.el.style.top = y + "px"; c.el.style.left = c.x + "px";
+  });
+}
+const fmt = (v, d = 1) => v.toFixed(d);
+
+// ---------- components
+function panel(html, x, y, w, grey = false) { const p = el("div", "glass" + (grey ? " grey" : ""), html); p.style.left = x + "px"; p.style.top = y + "px"; p.style.width = w + "px"; return p; }
+function showPanel(p, lt, t0, end, d = 0.55) {
+  const a = eo(pr(lt, t0, d)), z = 1 - pr(lt, end - 0.35, 0.35);
+  p.style.opacity = a * z; p.style.transform = `scale(${0.9 + 0.1 * back(pr(lt, t0, d))})`; p.style.filter = `blur(${(1 - a) * 8}px)`;
+}
+function reticle(neon = true) {
+  const g = sv("g", { opacity: 0 }), c = neon ? "#ff4e00" : "#6d7477";
+  const pulse = sv("circle", { r: 16, fill: "none", stroke: c, "stroke-width": 2 }, g);
+  sv("circle", { r: 15, fill: neon ? "rgba(255,78,0,.14)" : "rgba(80,90,95,.12)", stroke: c, "stroke-width": 2.5 }, g);
+  sv("circle", { r: 4.5, fill: c }, g);
+  if (neon) g.setAttribute("filter", "url(#glow)");
+  return { g, pulse };
+}
+function showRet(r, xy, lt, t0, end) {
+  const a = pr(lt, t0, 0.4) * (1 - pr(lt, end - 0.35, 0.35)); if (!xy[2]) { r.g.setAttribute("opacity", 0); return; }
+  const s = back(pr(lt, t0, 0.45)); r.g.setAttribute("opacity", a);
+  r.g.setAttribute("transform", `translate(${xy[0]},${xy[1]}) scale(${Math.max(0.01, s)})`);
+  const ph = (((lt - t0) % 1.6) + 1.6) % 1.6 / 1.6; r.pulse.setAttribute("r", 16 + 22 * ph); r.pulse.setAttribute("opacity", (1 - ph) * 0.9);
+}
+function leader(neon = true) { return sv("path", { fill: "none", stroke: neon ? "#ff4e00" : "#7b8386", "stroke-width": neon ? 2.4 : 2, filter: neon ? "url(#glow)" : "", "stroke-linecap": "round" }); }
+function showLeader(path, from, to, lt, t0, end, d = 0.6) {
+  if (!from[2]) { path.setAttribute("opacity", 0); return; }
+  const dpath = `M${from[0]},${from[1]} L${from[0]},${to[1]} L${to[0]},${to[1]}`;
+  path.setAttribute("d", dpath);
+  const L = Math.abs(to[1] - from[1]) + Math.abs(to[0] - from[0]) + 1;
+  path.setAttribute("stroke-dasharray", `${L} ${L}`); path.setAttribute("stroke-dashoffset", L * (1 - eio(pr(lt, t0, d))));
+  path.setAttribute("opacity", 1 - pr(lt, end - 0.35, 0.35));
+}
+function typeText(e, full, lt, t0, cps = 38) { const n = Math.floor(clamp((lt - t0) * cps, 0, full.length)); e.textContent = full.slice(0, n); }
+function bar(fill, v, lt, t0, d = 0.9) { fill.style.width = (eio(pr(lt, t0, d)) * v * 100) + "%"; }
+const defs = sv("defs", {});
+defs.innerHTML = `<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+
+// ---------- s01 seoul: title + site pins
+(() => {
+  const s = SH.s01_seoul, order = ["L05", "E17", "E28", "E21", "L21", "L19", "E25", "L06", "L02", "L01"];
+  const p = panel(`<div class="eyebrow"><b>●</b> AI agent · urban audit</div><div class="title-xl" style="margin-top:14px">Good Neighbor Lens</div><div class="sub" style="font-size:22px;margin-top:12px">How do data centers meet the street?</div>`, 1150, 96, 680);
+  const chips = order.map((code) => { const x = F.sites.find((q) => q.site === code); return el("div", "chip", `${code} <span>${x.area}</span>`); });
+  const st = panel(`<div class="eyebrow">Field data · Oct–Nov 2026</div><div class="h1" style="font-size:28px">10 data centers in Seoul</div>`, 110, 860, 470, true);
+  scene("s01_seoul", (lt) => {
+    showPanel(p, lt, 0.5, s.dur); showPanel(st, lt, 5.2, s.dur);
+    const L = chips.map((c, i) => { const xy = A("s01_seoul", order[i], lt), t0 = 1.6 + i * 0.22 + 0.35; const a = eo(pr(lt, t0, 0.4)) * (1 - pr(lt, s.dur - 0.35, 0.35));
+      c.style.opacity = xy[2] ? a : 0; c.style.transform = `translate(-50%,-100%) translateY(${(1 - a) * 10}px)`; return { el: c, x: xy[0], y: xy[1] - 18, vis: xy[2] }; });
+    declutter(L);
+  });
+})();
+
+// ---------- s02 dive: site panel
+(() => {
+  const s = SH.s02_dive, r = reticle(), ln = leader();
+  const p = panel(`<div class="eyebrow">Site <b>L19</b> · Mokdong</div><div class="h1">Data center frontage audit</div><div class="sub">Approximate site · operator not named · site codes only</div>`, 1230, 170, 560);
+  scene("s02_dive", (lt) => { const xy = A("s02_dive", "dc", lt); showRet(r, xy, lt, 3.6, s.dur); showLeader(ln, xy, [1230, 250, 1], lt, 4.0, s.dur); showPanel(p, lt, 4.5, s.dur); });
+})();
+
+// ---------- s03 walk: evidence counter + photos flying out of the map
+(() => {
+  const s = SH.s03_walk, L = F.l19;
+  const p = panel(`<div class="eyebrow">Field evidence · <b>one walk</b></div><div class="h1">Placed where it was taken</div>
+    <div class="stat" style="margin-top:14px"><div class="k">Geotagged photos<small>phone EXIF · GPS + heading</small></div><div class="num neon" id="c1">0</div></div>
+    <div class="stat"><div class="k">Video frames<small>one every 5 m of the walk</small></div><div class="num neon" id="c2">0</div></div>
+    <div class="stat"><div class="k">Sidewalk walked<small>snapped to the sidewalk side logged</small></div><div class="num grey" id="c3">0 m</div></div>`, 110, 150, 520);
+  const c1 = p.querySelector("#c1"), c2 = p.querySelector("#c2"), c3 = p.querySelector("#c3");
+  const th = [["a", "IMG_0317_f0010", "data-center side", 2.4], ["b", "IMG_0327_f0016", "data-center side", 4.6], ["c", "IMG_0328_f0015", "opposite sidewalk", 6.6], ["d", "IMG_0338_f0013", "data-center side", 8.6]]
+    .map(([an, id, side, t0], k) => { const e = el("div", "thumb" + (side.startsWith("opp") ? " grey" : ""), `<img src="assets/img/${id}.jpg"><div>${id} · ${side}</div>`); return { an, e, t0, k }; });
+  const rets = th.map((t) => reticle(!t.e.classList.contains("grey")));
+  scene("s03_walk", (lt) => {
+    showPanel(p, lt, 0.6, s.dur);
+    const g = clamp((lt - 0.8) / (9.5 - 0.8));
+    c1.textContent = Math.round(L.photos * g); c2.textContent = Math.round(L.frames * g); c3.textContent = Math.round(L.walk_m * g) + " m";
+    th.forEach((t, i) => {
+      const xy = A("s03_walk", t.an, lt), u = eio(pr(lt, t.t0 + 0.35, 0.9)), slot = [1540, 120 + t.k * 222];
+      showRet(rets[i], xy, lt, t.t0, s.dur);
+      const x = xy[0] + (slot[0] - xy[0]) * u, y = xy[1] + (slot[1] + 95 - xy[1]) * u, sc = 0.15 + 0.85 * u;
+      t.e.style.left = (x - 150) + "px"; t.e.style.top = (y - 95) + "px"; t.e.style.transform = `scale(${sc})`;
+      t.e.style.opacity = pr(lt, t.t0 + 0.3, 0.2) * (1 - pr(lt, s.dur - 0.35, 0.35));
+    });
+  });
+})();
+
+// ---------- s04 SAM 3: image with mask wipe, prompts, blank wall bars
+(() => {
+  const s = SH.s04_sam, L = F.l19, r = reticle(), ln = leader();
+  const p = panel(`<div class="eyebrow">SAM 3 · <b>text-prompt segmentation</b> · faces & signs blurred</div>
+    <div style="position:relative;margin-top:12px;width:752px;height:423px;border-radius:10px;overflow:hidden">
+      <img src="assets/img/IMG_0317_f0010.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <img id="mk" src="assets/img/mask_f0010.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal">
+      <div id="scan" style="position:absolute;top:0;bottom:0;width:3px;background:#ff4e00;box-shadow:0 0 14px #ff4e00,0 0 30px #ff4e00"></div>
+    </div><div id="pr" style="margin-top:6px"></div>`, 1010, 96, 800);
+  const mk = p.querySelector("#mk"), scan = p.querySelector("#scan"), prw = p.querySelector("#pr");
+  const prompts = [["wall", "#ff4e00"], ["window", "#4696ff"], ["fence", "#e0b020"], ["street tree", "#28af5f"], ["cooling unit", "#e61e46"], ["person", "#00b8c8"]]
+    .map(([w, c]) => { const e = el("span", "prompt", `"${w}"`, prw); e.style.borderColor = c; e.style.color = c; return e; });
+  const d = panel(`<div class="eyebrow">Share of visible facade · data-center frontage</div><div class="h1" style="font-size:28px">Mostly blank wall</div>
+    <div class="row"><div class="lbl">Blank wall<span class="num neon" id="v1" style="opacity:0">${Math.round(L.blank * 100)}%</span></div><div class="track"><div class="fill neon" id="b1"></div></div></div>
+    <div class="row"><div class="lbl">Windows / glass<span class="num grey" id="v2" style="opacity:0;font-size:34px">${Math.round(L.window * 100)}%</span></div><div class="track"><div class="fill grey" id="b2"></div></div></div>`, 110, 600, 560);
+  const b1 = d.querySelector("#b1"), b2 = d.querySelector("#b2"), v1 = d.querySelector("#v1"), v2 = d.querySelector("#v2");
+  scene("s04_sam", (lt) => {
+    const xy = A("s04_sam", "img", lt); showRet(r, xy, lt, 0.6, s.dur); showLeader(ln, xy, [1010, 300, 1], lt, 1.0, s.dur); showPanel(p, lt, 1.4, s.dur);
+    const w = eio(pr(lt, 2.6, 2.4)); mk.style.clipPath = `inset(0 ${100 - w * 100}% 0 0)`; scan.style.left = (w * 752) + "px"; scan.style.opacity = w > 0 && w < 1 ? 1 : 0;
+    prompts.forEach((e, i) => { const a = pr(lt, 2.8 + i * 0.5, 0.3); e.style.opacity = a; e.style.transform = `translateY(${(1 - a) * 6}px)`; });
+    showPanel(d, lt, 8.8, s.dur); bar(b1, L.blank, lt, 9.6); bar(b2, L.window, lt, 10.2); v1.style.opacity = pr(lt, 10.4, 0.3); v2.style.opacity = pr(lt, 11.0, 0.3);
+  });
+})();
+
+// ---------- s05 people: per 100 m bars tied to both sidewalks
+(() => {
+  const s = SH.s05_people, L = F.l19, r1 = reticle(), r2 = reticle(false), l1 = leader(), l2 = leader(false), M = 22;
+  const p = panel(`<div class="eyebrow">Public life · <b>tracked in the walking video</b></div><div class="h1">Pedestrians per 100 m</div>
+    <div class="row" id="r1"><div class="lbl">Data-center side<span class="num neon" id="v1" style="opacity:0">${fmt(L.ped_dc)}</span></div><div class="track"><div class="fill neon" id="b1"></div></div></div>
+    <div class="row" id="r2"><div class="lbl">Opposite sidewalk<span class="num grey" id="v2" style="opacity:0">${fmt(L.ped_opp)}</span></div><div class="track"><div class="fill grey" id="b2"></div></div></div>
+    <div class="sub" style="font-size:13px;font-family:Mono;margin-top:14px">YOLO11-pose + ByteTrack · unique people met · same street, same walk</div>`, 1250, 150, 560);
+  const b1 = p.querySelector("#b1"), b2 = p.querySelector("#b2"), v1 = p.querySelector("#v1"), v2 = p.querySelector("#v2");
+  scene("s05_people", (lt) => {
+    const a = A("s05_people", "dcside", lt), b = A("s05_people", "opp", lt);
+    showRet(r1, a, lt, 0.8, s.dur); showRet(r2, b, lt, 1.2, s.dur);
+    showLeader(l1, a, [1250, 300, 1], lt, 1.6, s.dur); showLeader(l2, b, [1250, 395, 1], lt, 2.0, s.dur); showPanel(p, lt, 2.2, s.dur);
+    bar(b1, L.ped_dc / M, lt, 4.4); v1.style.opacity = pr(lt, 5.2, 0.3); bar(b2, L.ped_opp / M, lt, 7.0, 1.2); v2.style.opacity = pr(lt, 8.0, 0.3);
+  });
+})();
+
+// ---------- s06 rings: setback labels + checklist
+(() => {
+  const s = SH.s06_rings, c61 = el("div", "chip", `61 m <span>Fairfax · 200 ft</span>`), c152 = el("div", "chip grey", `152 m <span>Loudoun · 500 ft</span>`);
+  const NAMES = { equipment_screened: "Equipment screened", residential_setback: "Setback from homes", windows_principal_facade: "Windows on the main facade",
+    natural_screening: "Natural screening", permeable_edge: "Open, unfenced edge", public_life: "People linger on the frontage", transit_proximity: "Transit proximity" };
+  const p = panel(`<div class="eyebrow">Good-neighbor checklist · <b>benchmarks, not Korean law</b></div><div class="h1" style="font-size:28px;margin-bottom:8px">Fairfax · Loudoun · ULI · Gehl</div><div id="ls"></div>`, 1290, 130, 520);
+  const rows = F.checklist.map((c) => el("div", "chk", `<span>${NAMES[c.id] || c.id}</span><span class="pill ${c.status}">${c.status.toUpperCase()}</span>`, p.querySelector("#ls")));
+  scene("s06_rings", (lt) => {
+    [[c61, "r61", 2.4], [c152, "r152", 3.6]].forEach(([c, n, t0]) => { const xy = A("s06_rings", n, lt), a = eo(pr(lt, t0, 0.4)) * (1 - pr(lt, s.dur - 0.35, 0.35));
+      c.style.left = xy[0] + "px"; c.style.top = (xy[1] - 8) + "px"; c.style.opacity = xy[2] ? a : 0; });
+    showPanel(p, lt, 4.4, s.dur); rows.forEach((e, i) => { const a = pr(lt, 5.0 + i * 0.42, 0.3); e.style.opacity = a; e.style.transform = `translateX(${(1 - a) * 12}px)`; });
+  });
+})();
+
+// ---------- s07 agent: tool calls, brief, human decisions
+(() => {
+  const s = SH.s07_agent;
+  const p = panel(`<div class="eyebrow">Claude agent · <b>tool use</b></div><div class="h1" style="font-size:28px;margin-bottom:10px">Reads, checks, looks, writes</div><div id="tl"></div>`, 110, 110, 560);
+  const tools = F.tools.map((n) => el("div", "tool", `→ <b>${n}</b>()<i>✓</i>`, p.querySelector("#tl")));
+  const q = panel(`<div class="eyebrow">Good Neighbor brief · drafted by the agent · L19</div><div class="sub" id="hd" style="font-size:21px;color:#121617;font-weight:600;min-height:84px;margin-top:10px"></div><div id="rc"></div>
+    <div class="sub" style="font-size:14px;font-family:Mono;margin-top:12px">The agent proposes. A planner decides.</div>`, 1010, 110, 800);
+  const hd = q.querySelector("#hd");
+  const stamps = [["ok", "✓ APPROVED", 12.6], ["ed", "✎ EDITED", 13.6], ["ok", "✓ APPROVED", 14.6]];
+  const recs = F.recs.map((r, i) => { const e = el("div", "rec", `<div class="t">${r.id} · ${r.title}</div><div class="m">impact: ${r.impact} · evidence linked</div><span class="stamp ${stamps[i][0]}">${stamps[i][1]}</span>`, q.querySelector("#rc")); return { e, st: e.querySelector(".stamp"), t: stamps[i][2] }; });
+  scene("s07_agent", (lt) => {
+    showPanel(p, lt, 0.6, s.dur); tools.forEach((e, i) => { const a = pr(lt, 1.2 + i * 0.5, 0.2); e.style.opacity = a; });
+    showPanel(q, lt, 5.4, s.dur); typeText(hd, F.headline, lt, 6.0, 52);
+    recs.forEach((r, i) => { const a = eo(pr(lt, 8.6 + i * 0.6, 0.4)); r.e.style.opacity = a; r.e.style.transform = `translateY(${(1 - a) * 10}px)`;
+      const b = pr(lt, r.t, 0.25); r.st.style.opacity = b; r.st.style.transform = `translateY(-50%) scale(${1.6 - 0.6 * eo(b)}) rotate(${-4 * b}deg)`; });
+  });
+})();
+
+// ---------- s08 L05: the other side
+(() => {
+  const s = SH.s08_l05, r = reticle(), ln = leader(), M = 22;
+  const p = panel(`<div class="eyebrow">Site <b>L05</b> · Sangam · best in the set</div><div class="h1">The other side</div>
+    <div class="row"><div class="lbl">L05 frontage <small>pedestrians / 100 m</small><span class="num neon" id="v1" style="opacity:0">${fmt(F.l05.ped_dc)}</span></div><div class="track"><div class="fill neon" id="b1"></div></div></div>
+    <div class="row"><div class="lbl">L19 frontage<span class="num grey" id="v2" style="opacity:0;font-size:34px">${fmt(F.l19.ped_dc)}</span></div><div class="track"><div class="fill grey" id="b2"></div></div></div>
+    <div class="stat" style="margin-top:16px"><div class="k">Good Neighbor Score<small>L05 vs L19</small></div><div class="num neon" style="font-size:38px">${F.l05.score} <span style="color:#9aa1a4;font-size:26px">/ ${F.l19.score}</span></div></div>`, 110, 140, 560);
+  const b1 = p.querySelector("#b1"), b2 = p.querySelector("#b2"), v1 = p.querySelector("#v1"), v2 = p.querySelector("#v2");
+  scene("s08_l05", (lt) => { const xy = A("s08_l05", "dc", lt); showRet(r, xy, lt, 0.8, s.dur); showLeader(ln, xy, [670, 230, 1], lt, 1.2, s.dur); showPanel(p, lt, 1.6, s.dur);
+    bar(b1, F.l05.ped_dc / M, lt, 3.0); v1.style.opacity = pr(lt, 3.8, 0.3); bar(b2, F.l19.ped_dc / M, lt, 4.2); v2.style.opacity = pr(lt, 5.0, 0.3); });
+})();
+
+// ---------- s09 ranking: labels on bars + table
+(() => {
+  const s = SH.s09_rank, sites = [...F.sites].sort((a, b) => a.rank - b.rank);
+  const chips = sites.map((x) => el("div", "chip" + (x.rank > 3 ? " grey" : ""), `${x.site} <span>${x.score}</span>`));
+  const p = panel(`<div class="eyebrow">Good Neighbor Score · <b>10 sites</b> · transparent weights</div><div class="h1" style="font-size:28px;margin-bottom:10px">Measured, not guessed</div><div id="rk"></div>`, 110, 120, 560);
+  const rows = sites.map((x) => el("div", "rank", `<span class="n">${x.rank}</span><span class="c">${x.site}</span><span>${x.area}</span><span class="bar"><i style="width:${x.score}%;background:${x.rank <= 2 ? "#ff4e00" : "#aeb4b6"}"></i></span><span class="s">${x.score}</span>`, p.querySelector("#rk")));
+  scene("s09_rank", (lt) => {
+    const L = chips.map((c, i) => { const x = sites[i], xy = A("s09_rank", x.site, lt), t0 = 1.0 + (x.rank - 1) * 0.18 + 1.0, a = eo(pr(lt, t0, 0.35)) * (1 - pr(lt, s.dur - 0.35, 0.35));
+      c.style.opacity = xy[2] ? a : 0; return { el: c, x: xy[0], y: xy[1] - 10, vis: xy[2] }; });
+    declutter(L);
+    showPanel(p, lt, 3.0, s.dur); rows.forEach((e, i) => { e.style.opacity = pr(lt, 3.4 + i * 0.12, 0.25); });
+  });
+})();
+
+// ---------- s10 end card
+(() => {
+  const s = SH.s10_end;
+  const p = panel(`<div class="eyebrow" style="text-align:center"><b>●</b> Agent Stack 48 · Specialized AI Agents</div><div class="title-xl" style="text-align:center;margin-top:16px;font-size:84px">Good Neighbor Lens</div>
+    <div class="sub" style="text-align:center;font-size:24px;margin-top:14px">An AI agent that audits how data centers meet the street</div>
+    <div class="eyebrow" style="text-align:center;margin-top:22px">Claude · SAM 3 · YOLO11 · OpenStreetMap</div>
+    <div class="sub" style="text-align:center;font-size:14px;font-family:Mono;margin-top:10px">Faces and plates blurred · operators not named · benchmarks, not law</div>`, 460, 330, 1000);
+  scene("s10_end", (lt) => showPanel(p, lt, 0.3, s.dur + 10, 0.8));
+})();
+
+// ---------- frame driver
+const capEl = document.getElementById("cap"), flash = document.getElementById("flash"), brand = document.getElementById("brand");
+const ids = F.timeline.shots.map((s) => s.id);
+function draw(t) {
+  for (const s of F.timeline.shots) {
+    const lt = t - s.start, on = lt >= 0 && lt < s.dur;
+    for (const it of items) if (it.id === s.id && on) it.fn(lt);
+  }
+  // hide everything that belongs to other shots: panels fade on their own; force-off outside the window
+  for (const it of items) { const s = SH[it.id]; if (t < s.start || t >= s.start + s.dur) it.fn(-100); }
+  const c = F.captions.find((q) => t >= q[0] && t < q[1]);
+  capEl.textContent = c ? c[2] : ""; capEl.style.opacity = c ? 1 : 0;
+  let f = 0; for (const s of F.timeline.shots.slice(1)) f = Math.max(f, 1 - Math.abs(t - s.start) / 0.22);
+  f = Math.max(f, pr(t, TOTAL - 0.9, 0.9));
+  flash.style.opacity = clamp(f) * 0.85;
+  brand.style.opacity = pr(t, SH.s02_dive.start + 0.5, 0.6) * (1 - pr(t, SH.s10_end.start, 0.4));
+}
+window.__timelines = window.__timelines || {};
+const clock = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(clock, { t: TOTAL, duration: TOTAL, ease: "none", onUpdate: () => draw(clock.t) });
+window.__timelines["main"] = tl;
+tl.seek(0); draw(0);
+</script>
+</body>
+</html>
