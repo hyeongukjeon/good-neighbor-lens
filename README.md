@@ -8,8 +8,8 @@ Good Neighbor Lens turns **street photos, short walking videos and open map data
 
 Built for **Agent Stack 48** (lablab.ai), track *Specialized AI Agents*.
 
-- Live demo: _(added at submission)_
-- Demo video: _(added at submission)_
+- Live demo: https://good-neighbor-lens.vercel.app
+- Demo video: _(YouTube link added at submission)_ · 2:52, built from the same data with Blender + HyperFrames (`tools/film`)
 
 ![Good Neighbor Lens: evidence viewer with SAM 3 masks next to the walk on the map](web/public/shots/evidence.png)
 

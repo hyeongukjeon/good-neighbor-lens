@@ -37,3 +37,4 @@ outputs/*.pdf
 # demo video build output
 outputs/video/
 outputs/film/
+SUBMISSION_HANDOFF.md
