@@ -1,0 +1,38 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "scenes": [
+    {
+      "id": "01_intro",
+      "text": "AI runs on data centers, and more and more of them are being built inside our cities. So what is it like to live next door to one?"
+    },
+    {
+      "id": "02_overview",
+      "text": "Good Neighbor Lens turns street photos, a short walking video and open map data into an audit of how a data center meets the street, and a design brief that a planner can act on. Here are ten data centers in Seoul, ranked by a transparent Good Neighbor Score."
+    },
+    {
+      "id": "03_site",
+      "text": "Take L19 in Mokdong. Every dot is a photo, or a video frame taken every five metres of the walk. Along this data center, eighty-nine percent of the facade we see is blank wall. On the same street, we met five pedestrians per hundred metres on the data center side, and nineteen on the opposite sidewalk."
+    },
+    {
+      "id": "04_evidence",
+      "text": "SAM 3 segments every image from text prompts: wall, window, fence, trees, cooling units and people. Faces, licence plates and signs are blurred on the analysis machine before anything is published."
+    },
+    {
+      "id": "05_checklist",
+      "text": "The agent then checks the site against international good-practice benchmarks from Fairfax and Loudoun County, the Urban Land Institute and the Gehl public life protocol. They are a yardstick, not Korean law."
+    },
+    {
+      "id": "06_brief",
+      "text": "Claude, using tools, read the numbers, looked at evidence images to confirm them, and wrote this brief. Every finding links back to its evidence. The agent proposes, and a person decides. The planner approves one recommendation, edits another, and every decision is saved and can be exported."
+    },
+    {
+      "id": "07_compare",
+      "text": "Compare L05 in Sangam, the best neighbor in the set: more glass, planting and benches, and four times the street life along its frontage."
+    },
+    {
+      "id": "08_close",
+      "text": "Planners, operators and neighbours get the same evidence. And the same engine works for any public space. Good Neighbor Lens."
+    }
+  ]
+}

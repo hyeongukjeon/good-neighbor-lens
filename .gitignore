@@ -33,3 +33,6 @@ MORNING_NOTES.md
 outputs/*.png
 outputs/*.pdf
 
+
+# demo video build output
+outputs/video/
