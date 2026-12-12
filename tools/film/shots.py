@@ -23,6 +23,9 @@ def dur(sid):
 
 
 SITES = ["L05", "E17", "E28", "E21", "L21", "L19", "E25", "L06", "L02", "L01"]
+_L19 = json.loads((FILM / "data" / "L19.json").read_text(encoding="utf-8"))
+# label each setback band where it crosses the south side (x ~ 0)
+RING_S = {r: [0, min(y for x, y in ring if abs(x) < 25), 0.3] for r, ring in _L19["setback"].items()}
 SCORE = {x["site"]: x["score"] for x in json.loads((REPO / "web" / "public" / "data" / "sites.json").read_text(encoding="utf-8"))}
 site_anchors = [{"name": s, "of": "site", "site": s, "z": 33} for s in SITES]
 pt = lambda name, pid, z=2: {"name": name, "of": "point", "id": pid, "z": z}  # noqa: E731
@@ -37,13 +40,13 @@ shots = {
                              pt("c", "IMG_0328_f0015"), pt("d", "IMG_0338_f0013")],
                  "cam": [cam(0, [0, -10, 0], 620, 50, 238), cam(dur("s03_walk"), [0, -10, 0], 560, 47, 262)]},
     "s04_sam": {"scene": "L19", "anchors": [pt("img", "IMG_0317_f0010", 8), {"name": "dc", "of": "dc_top", "dz": 0}],
-                "cam": [cam(0, [45, 40, 10], 300, 30, 200, 45), cam(dur("s04_sam"), [48, 30, 10], 240, 26, 214, 45)]},
+                "cam": [cam(0, [40, 30, 0], 330, 42, 352, 45), cam(dur("s04_sam"), [42, 25, 0], 290, 38, 8, 45)]},
     "s05_people": {"scene": "L19", "people": True, "dof": 5.6,
-                   "anchors": [pt("dcside", "IMG_0327_f0019", 3), pt("opp", "IMG_0328_f0015", 3)],
+                   "anchors": [pt("dcside", "IMG_0327_f0010", 3), pt("opp", "IMG_0328_f0024", 3)],
                    "people_scale": 1.0, "cam": [cam(0, [-60, -50, 0], 200, 84, 262, 40), cam(dur("s05_people"), [-38, -52, 0], 180, 80, 272, 40)]},
     "s06_rings": {"scene": "L19", "rings": {"t0": 1.2},
-                  "anchors": [{"name": "dc", "of": "dc_top", "dz": 6}, {"name": "r61", "xyz": [0, -61, 0]},
-                              {"name": "r152", "xyz": [0, -152, 0]}],
+                  "anchors": [{"name": "dc", "of": "dc_top", "dz": 6}, {"name": "r61", "xyz": RING_S["61"]},
+                              {"name": "r152", "xyz": RING_S["152"]}],
                   "cam": [cam(0, [0, -15, 0], 900, 64, 240, 40), cam(dur("s06_rings"), [0, -15, 0], 860, 62, 252, 40)]},
     "s07_agent": {"scene": "L19", "people": True, "anchors": [{"name": "dc", "of": "dc_top", "dz": 6}],
                   "cam": [cam(0, [0, -10, 20], 520, 42, 280), cam(dur("s07_agent"), [0, -10, 20], 520, 40, 318)]},

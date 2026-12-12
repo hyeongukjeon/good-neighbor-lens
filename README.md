@@ -56,7 +56,22 @@ Sources: [Fairfax County data center zoning amendment (2024)](https://www.fairfa
 pipeline/   ingest.py (photos, EXIF, logs, 5 m frame sampling) · frontage.py (SAM 3) · people.py (YOLO11-pose + ByteTrack, face blur)
             context.py (OSMnx) · summarise.py · export.py (blurred sample) · run_gpu.py
 agent/      agent.py (Claude tool-use loop, briefs) · guidelines.py (checklist)
+            snap.py (walk points onto the sidewalk)
 web/        Vite + React + MapLibre GL app; web/public/data = published, aggregated outputs
+tools/film/ 3D explainer film: OSM clay model in Blender (EEVEE), glass data panels in HyperFrames
+```
+
+## The film
+
+`tools/film` turns the same published data into a 2-minute explainer: a white clay model of each site built from OpenStreetMap
+(buildings, roads, sidewalks, trees), the data center and the walk in neon orange, people walking at the counted density, setback rings,
+and HyperFrames glass panels pinned to the model through per-frame screen anchors exported from Blender.
+
+```bash
+python tools/film/scene_data.py L19 L05 seoul          # OSM + published data -> local-metre scene JSON
+python tools/film/tts.py tools/film/narration.json outputs/film/audio
+python tools/film/shots.py && tools/film/render_all.sh  # Blender 5.x, EEVEE, ~0.5 s/frame on an RTX 4070
+python tools/film/build_hf.py && cd outputs/film/hf && npx hyperframes render   # Node >= 22.19
 ```
 
 ## Run it
@@ -71,6 +86,7 @@ python -m pipeline.ingest all   # photos + frames
 python -m pipeline.run_gpu      # SAM 3 frontage, then pedestrians
 python -m pipeline.context L19 L06 ...
 python -m pipeline.summarise && python -m pipeline.export
+python -m pipeline.snap         # put walk frames and photos back on the sidewalk they were shot from
 python -m agent.agent all && python -m agent.agent audit
 
 cd web && npm install && npm run dev
@@ -80,7 +96,7 @@ cd web && npm install && npm run dev
 
 ## Limits
 
-One walk on one day per site; GPS on walking videos is interpolated between the start point and the next geotagged photo; segmentation is automatic and can confuse boundary walls with facades. The agent is told to say so and to prefer comparisons (frontage vs control, site vs 10-site median) over absolute claims.
+One walk on one day per site; GPS on walking videos is interpolated between the start point and the next geotagged photo, then snapped to the sidewalk (the logged side where the field log records it, otherwise the side the GPS track keeps along the walk); segmentation is automatic and can confuse boundary walls with facades. The agent is told to say so and to prefer comparisons (frontage vs control, site vs 10-site median) over absolute claims.
 
 ## Credits and licences
 

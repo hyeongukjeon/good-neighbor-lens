@@ -485,19 +485,24 @@ def setback_rings(d, st):
     neon = mat("RingNeon", ORANGE, 0.4, emit=1.2, emit_color=ORANGE)
     grey = mat("RingGrey", (0.25, 0.27, 0.3), 0.5)
     for k, (r, m) in enumerate(((61, neon), (152, grey))):
-        o = ring_mesh(f"Ring{r}", r, 3.0 if r == 61 else 2.4, m)
+        # setback = offset of the building footprint (as measured), drawn as a dashed band; grows out from the building
+        ring = [(x - cx, y - cy) for x, y in d["setback"][str(r)]]
+        segs = [(seg, 3.0 if r == 61 else 2.4) for seg in dashes(ring + ring[:1], dash=5.0, gap=4.0)]
+        o = strip_mesh(f"Ring{r}", segs, 0.0, m)
         o.location = (cx, cy, 0.3)
         t0 = spec["t0"] + k * 1.2
-        o.scale = (0.01, 0.01, 1)
+        s0 = 0.35 if r == 61 else 0.5
+        o.scale = (s0, s0, 1)
         o.keyframe_insert("scale", frame=max(0, round(t0 * FPS) - 1))
         o.scale = (1, 1, 1)
         o.keyframe_insert("scale", frame=round((t0 + 1.4) * FPS))
+        hide = (0, 0, 0)
+        o.scale = hide
+        o.keyframe_insert("scale", frame=max(0, round(t0 * FPS) - 2))
     # homes inside 152 m warm up
     warm = mat("HomeWarm", (0.98, 0.80, 0.70), 0.85)
     for o, b in st["homes"]:
-        bx = sum(x for x, _ in b["rings"][0]) / len(b["rings"][0])
-        by = sum(y for _, y in b["rings"][0]) / len(b["rings"][0])
-        if math.hypot(bx - cx, by - cy) < 152 + 15:
+        if b.get("d_dc") is not None and b["d_dc"] <= 152:
             o.data.materials[0] = warm
 
 
@@ -628,6 +633,8 @@ def main():
         setback_rings(d, st)
     cam = camera()
     anchors(d, cam)
+    if "--anchors-only" in argv:
+        return
     if STILL is not None:
         sc.frame_set(min(NF - 1, round(STILL * FPS)))
         sc.render.filepath = str(OUT / f"still_{STILL:05.2f}.png")

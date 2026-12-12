@@ -126,7 +126,15 @@ def site(code: str) -> dict:
                      "walk_m": p.get("walk_m"), "people": p.get("people_count"), "blank": p.get("blank_wall_ratio"),
                      "img": (PUB / "img" / code / f"{p['id']}.jpg").exists()})
     summ = json.loads((PUB / "summary" / f"{code}.json").read_text(encoding="utf-8"))
-    return {"site": code, "lat0": lat0, "lon0": lon0, "dc_ring": rings(dc_geom, proj)[0], "buildings": buildings,
+    from shapely.geometry import Polygon as P2
+    dc_local = P2(rings(dc_geom, proj)[0])
+    setback = {str(r): [(round(x, 2), round(y, 2)) for x, y in dc_local.buffer(r, quad_segs=24).exterior.coords] for r in (61, 152)}
+    for bl in buildings:
+        try:
+            bl["d_dc"] = round(P2(bl["rings"][0]).distance(dc_local), 1)
+        except Exception:  # noqa: BLE001
+            bl["d_dc"] = None
+    return {"site": code, "lat0": lat0, "lon0": lon0, "dc_ring": rings(dc_geom, proj)[0], "setback": setback, "buildings": buildings,
             "roads": roads, "footways": foot, "walk": walk, "summary": {k: summ[k] for k in ("good_neighbor_score", "frontage", "public_life", "context")}}
 
 
