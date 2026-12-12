@@ -160,9 +160,41 @@ def seoul() -> dict:
     return out
 
 
+# Well-known data center markets (approximate city coordinates) for the prologue globe. No counts or capacities
+# are claimed from these; they only illustrate that data centers are being built on every continent.
+HUBS = [("N. Virginia", 39.0, -77.5), ("Oregon", 45.6, -121.2), ("Dallas", 32.8, -96.8), ("Silicon Valley", 37.4, -122.0),
+        ("Chicago", 41.9, -87.6), ("Phoenix", 33.4, -112.0), ("Montreal", 45.5, -73.6), ("Sao Paulo", -23.5, -46.6),
+        ("Queretaro", 20.6, -100.4), ("Santiago", -33.4, -70.6), ("Dublin", 53.3, -6.3), ("London", 51.5, -0.1),
+        ("Amsterdam", 52.4, 4.9), ("Frankfurt", 50.1, 8.7), ("Paris", 48.9, 2.3), ("Stockholm", 59.3, 18.1),
+        ("Madrid", 40.4, -3.7), ("Milan", 45.5, 9.2), ("Warsaw", 52.2, 21.0), ("Johannesburg", -26.2, 28.0),
+        ("Lagos", 6.5, 3.4), ("Nairobi", -1.3, 36.8), ("Dubai", 25.2, 55.3), ("Riyadh", 24.7, 46.7), ("Mumbai", 19.1, 72.9),
+        ("Chennai", 13.1, 80.3), ("Singapore", 1.35, 103.8), ("Jakarta", -6.2, 106.8), ("Hong Kong", 22.3, 114.2),
+        ("Shanghai", 31.2, 121.5), ("Beijing", 39.9, 116.4), ("Tokyo", 35.7, 139.7), ("Osaka", 34.7, 135.5),
+        ("Seoul", 37.55, 126.98), ("Taipei", 25.0, 121.5), ("Sydney", -33.9, 151.2), ("Melbourne", -37.8, 145.0)]
+
+
+def world() -> dict:
+    """Land as a dot matrix (1.4 degree grid, Natural Earth countries shipped with QGIS) + market hubs."""
+    import geopandas as gpd
+    from shapely.geometry import Point
+    from shapely.prepared import prep
+    src = Path(r"C:/Program Files/QGIS 3.40.10/apps/qgis-ltr/resources/data/world_map.gpkg")
+    land = prep(gpd.read_file(src, layer="countries").geometry.union_all().buffer(0))
+    dots, step = [], 1.4
+    lat = -58.0
+    while lat <= 78:
+        n = max(1, int(round(360 / step * math.cos(math.radians(lat)))))  # equal-area-ish spacing
+        for i in range(n):
+            lon = -180 + 360 * (i + 0.5) / n
+            if land.contains(Point(lon, lat)):
+                dots.append((round(lat, 2), round(lon, 2)))
+        lat += step
+    return {"site": "world", "dots": dots, "hubs": [{"name": n, "lat": la, "lon": lo} for n, la, lo in HUBS]}
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for code in sys.argv[1:]:
-        d = seoul() if code == "seoul" else site(code)
+        d = seoul() if code == "seoul" else world() if code == "world" else site(code)
         (OUT / f"{code}.json").write_text(json.dumps(d), encoding="utf-8")
         print(code, {k: len(v) for k, v in d.items() if isinstance(v, list)})

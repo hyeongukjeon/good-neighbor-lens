@@ -10,6 +10,8 @@ AI is filling cities with data centers. Good Neighbor Lens turns street photos, 
 
 **Long description:**
 
+Data centers are the brains of the AI era, and they are being built at record pace, more and more of them inside cities. The next step makes this more urgent: physical AI. Data centers run the AI, the AI runs robots, and robots that can build will build more data centers. Once that loop speeds up, the rules for how a data center treats its neighbours (setbacks, screened equipment, an active frontage, room for public life) matter more than ever, and they have to be checked on the street, with evidence, not assumed.
+
 Data centers are being built at record pace, and more and more of them sit inside cities. For the people next door they often mean a block-long blank wall, a security fence and humming cooling units. Local governments abroad are responding with design rules (Fairfax County now requires cooling and power equipment to be screened and sets setbacks from homes; Loudoun County asks for windows on principal facades and natural screening), but checking these qualities on the street, and seeing whether people still walk and linger next to the building, is done by hand, if at all.
 
 Good Neighbor Lens is a specialized agent that does this check from evidence anyone can collect with a phone:

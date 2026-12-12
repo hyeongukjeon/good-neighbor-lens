@@ -1,16 +1,58 @@
 {
-  "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
-  "scenes": [
-    {"id": "s01_seoul", "text": "AI runs on data centers, and more of them are being built inside our cities. What is it like to live next door to one?"},
-    {"id": "s02_dive", "text": "Good Neighbor Lens audits how a data center meets the street. We start in Mokdong, Seoul: site L19."},
-    {"id": "s03_walk", "text": "The evidence is ordinary. Geotagged photos and a short walk filmed on a phone. Every five metres of the walk becomes a frame, placed back on the sidewalk where it was taken."},
-    {"id": "s04_sam", "text": "SAM 3 segments each image from plain text prompts: wall, window, fence, trees, cooling units and people. Along this data center, eighty-nine percent of the facade is blank wall."},
-    {"id": "s05_people", "text": "People are tracked through the video. On the data center side, we met five pedestrians per hundred metres. Across the street, nineteen."},
-    {"id": "s06_rings", "text": "OpenStreetMap adds the neighbours: homes, schools and transit, measured against setback rings from Fairfax and Loudoun County, used as international benchmarks."},
-    {"id": "s07_agent", "text": "Then a Claude agent takes over. It calls tools, checks the benchmarks, looks at the evidence images itself, and writes a brief where every claim links to its proof. It proposes. A planner approves, edits or rejects."},
-    {"id": "s08_l05", "text": "In Sangam, site L05 shows the other side: glass at street level, planting, and four times the street life."},
-    {"id": "s09_rank", "text": "Ten data centers, one transparent score. A good neighbour can be measured, and designed."},
-    {"id": "s10_end", "text": "Good Neighbor Lens."}
-  ]
+ "voice": "en-US-AndrewNeural",
+ "rate": "-3%",
+ "scenes": [
+  {
+   "id": "i01_globe",
+   "text": "Every AI model runs in a data center. They are the brains of the AI era, and they are being built all over the world, closer and closer to where people live."
+  },
+  {
+   "id": "i02_loop",
+   "text": "Next comes physical AI: robots that build. Data centers run the AI, the AI runs the robots, and the robots build more data centers. One day, that loop could start to copy itself."
+  },
+  {
+   "id": "i03_rules",
+   "text": "When building moves that fast, the rules for how a data center treats its neighbours matter more than ever. And they have to be checked on the street, with evidence."
+  },
+  {
+   "id": "s01_seoul",
+   "text": "So we started in Seoul, with ten data centers. What is it like to live next door to one?"
+  },
+  {
+   "id": "s02_dive",
+   "text": "Good Neighbor Lens audits how a data center meets the street. We start in Mokdong, Seoul: site L19."
+  },
+  {
+   "id": "s03_walk",
+   "text": "The evidence is ordinary. Geotagged photos and a short walk filmed on a phone. Every five metres of the walk becomes a frame, placed back on the sidewalk where it was taken."
+  },
+  {
+   "id": "s04_sam",
+   "text": "SAM 3 segments each image from plain text prompts: wall, window, fence, trees, cooling units and people. Along this data center, eighty-nine percent of the facade is blank wall."
+  },
+  {
+   "id": "s05_people",
+   "text": "People are tracked through the video. On the data center side, we met five pedestrians per hundred metres. Across the street, nineteen."
+  },
+  {
+   "id": "s06_rings",
+   "text": "OpenStreetMap adds the neighbours: homes, schools and transit, measured against setback rings from Fairfax and Loudoun County, used as international benchmarks."
+  },
+  {
+   "id": "s07_agent",
+   "text": "Then a Claude agent takes over. It calls tools, checks the benchmarks, looks at the evidence images itself, and writes a brief where every claim links to its proof. It proposes. A planner approves, edits or rejects."
+  },
+  {
+   "id": "s08_l05",
+   "text": "In Sangam, site L05 shows the other side: glass at street level, planting, and four times the street life."
+  },
+  {
+   "id": "s09_rank",
+   "text": "Ten data centers, one transparent score. A good neighbour can be measured, and designed."
+  },
+  {
+   "id": "s10_end",
+   "text": "Good Neighbor Lens."
+  }
+ ]
 }

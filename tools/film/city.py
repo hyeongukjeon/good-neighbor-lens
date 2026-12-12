@@ -553,6 +553,279 @@ def build_seoul(d):
             o.keyframe_insert("scale", frame=f0 + round(1.2 * FPS))
 
 
+# ---------------------------------------------------------------- prologue: world + robot-built loop
+SHIFT = SPEC.get("shift", 0.0)  # seconds of story time before this shot starts (shots that continue one scene)
+
+
+def kf(obj, path, T, value):
+    """Keyframe at story time T (may fall before frame 0 when the shot continues an earlier one)."""
+    setattr(obj, path, value)
+    obj.keyframe_insert(path, frame=round((T - SHIFT) * FPS))
+
+
+def to_xyz(lat, lon, r):
+    la, lo = math.radians(lat), math.radians(lon)
+    return Vector((r * math.cos(la) * math.cos(lo), r * math.cos(la) * math.sin(lo), r * math.sin(la)))
+
+
+def build_world(d):
+    R = 100.0
+    globe = bpy.data.objects.new("Globe", None)
+    bpy.context.scene.collection.objects.link(globe)
+    body = new_obj("Body", uv_sphere("Body", R - 0.4, mat("Sea", (0.80, 0.80, 0.79), 0.7), seg=128))
+    body.parent = globe
+    bm = bmesh.new()
+    for lat, lon in d["dots"]:
+        c = to_xyz(lat, lon, R + 0.15)
+        r = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.62)
+        bmesh.ops.translate(bm, verts=r["verts"], vec=c)
+    me = bpy.data.meshes.new("Land")
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    land = new_obj("Land", me, mat("LandDot", (0.97, 0.97, 0.965), 0.6))
+    land.parent = globe
+    neon = mat("HubNeon", ORANGE, 0.4, emit=1.6, emit_color=ORANGE)
+    stem = cylinder("HubStem", 0.45, 1.0, neon, seg=10)
+    cap = uv_sphere("HubCap", 1.25, neon)
+    hubs = SPEC.get("hubs", {"t0": 1.0, "step": 0.12})
+    order = sorted(range(len(d["hubs"])), key=lambda i: d["hubs"][i]["lon"])
+    for k, i in enumerate(order):
+        h = d["hubs"][i]
+        root = bpy.data.objects.new(f"Hub_{h['name']}", None)
+        bpy.context.scene.collection.objects.link(root)
+        root.parent = globe
+        root.location = to_xyz(h["lat"], h["lon"], R)
+        root.rotation_mode = "QUATERNION"
+        root.rotation_quaternion = root.location.normalized().to_track_quat("Z", "Y")
+        st_ = new_obj("Stem", stem)
+        st_.parent = root
+        st_.scale = (1, 1, 7.0 if h["name"] != "Seoul" else 11.0)
+        cp = new_obj("Cap", cap)
+        cp.parent = root
+        cp.location = (0, 0, st_.scale[2])
+        t = hubs["t0"] + k * hubs["step"]
+        for o in (root,):
+            kf(o, "scale", t - 0.05, (0, 0, 0))
+            kf(o, "scale", t + 0.35, (1.2, 1.2, 1.2))
+            kf(o, "scale", t + 0.6, (1, 1, 1))
+    # arcs: each hub to its two nearest neighbours, lifted great-circle curves that draw on
+    arcs = SPEC.get("arcs")
+    if arcs:
+        amat = mat("ArcNeon", ORANGE, 0.4, emit=1.3, emit_color=ORANGE)
+        H = d["hubs"]
+        pairs = set()
+        for i, a in enumerate(H):
+            va = to_xyz(a["lat"], a["lon"], 1)
+            near = sorted(range(len(H)), key=lambda j: (va - to_xyz(H[j]["lat"], H[j]["lon"], 1)).length)[1:3]
+            for j in near:
+                pairs.add(tuple(sorted((i, j))))
+        for n, (i, j) in enumerate(sorted(pairs)):
+            va, vb = to_xyz(H[i]["lat"], H[i]["lon"], 1), to_xyz(H[j]["lat"], H[j]["lon"], 1)
+            ang = va.angle(vb)
+            if ang < 1e-3:
+                continue
+            cu = bpy.data.curves.new(f"Arc{n}", "CURVE")
+            cu.dimensions = "3D"
+            cu.bevel_depth = 0.22
+            cu.bevel_resolution = 2
+            sp = cu.splines.new("POLY")
+            N = 24
+            sp.points.add(N - 1)
+            for k in range(N):
+                u = k / (N - 1)
+                v = (va * math.sin((1 - u) * ang) + vb * math.sin(u * ang)) / math.sin(ang)
+                lift = R + 0.6 + math.sin(math.pi * u) * (4 + 22 * ang)
+                sp.points[k].co = (*(v.normalized() * lift), 1)
+            o = new_obj(f"Arc{n}", cu, amat)
+            o.parent = globe
+            t = arcs["t0"] + (n % 40) * arcs.get("step", 0.08)
+            cu.bevel_factor_end = 0.0
+            cu.keyframe_insert("bevel_factor_end", frame=round((t - SHIFT) * FPS))
+            cu.bevel_factor_end = 1.0
+            cu.keyframe_insert("bevel_factor_end", frame=round((t + 1.2 - SHIFT) * FPS))
+    spin = SPEC.get("spin", [0, 0])
+    globe.rotation_euler = (0, 0, math.radians(spin[0]))
+    globe.keyframe_insert("rotation_euler", frame=0)
+    globe.rotation_euler = (0, 0, math.radians(spin[1]))
+    globe.keyframe_insert("rotation_euler", frame=NF - 1)
+    for fc in getattr(globe.animation_data.action, "fcurves", []):
+        for k in fc.keyframe_points:
+            k.interpolation = "SINE"
+
+
+def box_mesh(name, sx, sy, sz, mats, cap=0.0):
+    """Box with its origin at the bottom centre; optional top slab with a second material (index 1)."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    def cube(z0, z1, mi):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r["verts"]:
+            v.co.x *= sx
+            v.co.y *= sy
+            v.co.z = z0 + (v.co.z + 0.5) * (z1 - z0)
+        return r["verts"]
+    cube(0, sz * (1 - cap), 0)
+    n_body = len(bm.faces)
+    if cap:
+        cube(sz * (1 - cap), sz, 1)
+    bm.to_mesh(me)
+    bm.free()
+    for m in mats:
+        me.materials.append(m)
+    for i, poly in enumerate(me.polygons):
+        poly.material_index = 0 if i < n_body else 1
+    return me
+
+
+def house_mesh(material):
+    me = bpy.data.meshes.new("House")
+    bm = bmesh.new()
+    w, d_, h, rh = 8.0, 9.0, 5.5, 2.8
+    v = [bm.verts.new(c) for c in [(-w/2, -d_/2, 0), (w/2, -d_/2, 0), (w/2, d_/2, 0), (-w/2, d_/2, 0),
+                                   (-w/2, -d_/2, h), (w/2, -d_/2, h), (w/2, d_/2, h), (-w/2, d_/2, h),
+                                   (0, -d_/2, h + rh), (0, d_/2, h + rh)]]
+    for f in [(0, 3, 2, 1), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7), (4, 5, 8), (6, 7, 9),
+              (5, 6, 9, 8), (7, 4, 8, 9)]:
+        bm.faces.new([v[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(material)
+    return me
+
+
+def robot_arm(name, loc, yaw0, T_on, phase, graph, neon):
+    root = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(root)
+    root.location = loc
+    base = new_obj(name + "_base", cylinder(name + "_b", 1.5, 1.4, graph, seg=20))
+    base.parent = root
+    yaw = bpy.data.objects.new(name + "_yaw", None)
+    bpy.context.scene.collection.objects.link(yaw)
+    yaw.parent = root
+    yaw.location = (0, 0, 1.4)
+    ring = new_obj(name + "_ring", cylinder(name + "_r", 1.15, 0.35, neon, seg=20))
+    ring.parent = yaw
+    sh = bpy.data.objects.new(name + "_sh", None)
+    bpy.context.scene.collection.objects.link(sh)
+    sh.parent = yaw
+    sh.location = (0, 0, 0.5)
+    up = new_obj(name + "_up", box_mesh(name + "_upm", 0.9, 0.9, 7.0, [graph]))
+    up.parent = sh
+    el = bpy.data.objects.new(name + "_el", None)
+    bpy.context.scene.collection.objects.link(el)
+    el.parent = sh
+    el.location = (0, 0, 7.0)
+    j = new_obj(name + "_j", uv_sphere(name + "_jm", 0.75, neon))
+    j.parent = el
+    fo = new_obj(name + "_fo", box_mesh(name + "_fom", 0.7, 0.7, 6.0, [graph]))
+    fo.parent = el
+    tip = new_obj(name + "_tip", box_mesh(name + "_tipm", 1.4, 1.4, 0.9, [neon]))
+    tip.parent = el
+    tip.location = (0, 0, 6.0)
+    kf(root, "scale", T_on - 0.05, (0, 0, 0))
+    kf(root, "scale", T_on + 0.4, (1, 1, 1))
+    for f in range(0, NF + 1, 4):
+        T = SHIFT + f / FPS
+        yaw.rotation_euler = (0, 0, yaw0 + math.radians(40) * math.sin(0.8 * T + phase))
+        sh.rotation_euler = (math.radians(28 + 18 * math.sin(1.1 * T + phase)), 0, 0)
+        el.rotation_euler = (math.radians(70 + 28 * math.sin(1.5 * T + phase * 1.3)), 0, 0)
+        for o in (yaw, sh, el):
+            o.keyframe_insert("rotation_euler", frame=f)
+
+
+def build_forge():
+    """A seed data center, robot arms, and data centers multiplying outward until a setback line stops them."""
+    P = 18.0            # plot pitch (m)
+    N = 7               # rings
+    LINE_X = 140.0      # setback line, homes beyond it
+    clay = mat("Clay", CLAY, 0.85)
+    ground = mat("Ground", (0.80, 0.80, 0.79), 0.95)
+    lane = mat("Lane", (0.70, 0.70, 0.695), 0.95)
+    graph = mat("Graphite", (0.06, 0.065, 0.07), 0.45)
+    neon = mat("Neon", ORANGE, 0.45, emit=0.7, emit_color=ORANGE)
+    cap_neon = mat("CapNeon", ORANGE, 0.45, emit=0.45, emit_color=ORANGE)
+    plane = bpy.data.meshes.new("Ground")
+    R = 900
+    plane.from_pydata([(-R, -R, -0.05), (R, -R, -0.05), (R, R, -0.05), (-R, R, -0.05)], [], [(0, 1, 2, 3)])
+    new_obj("Ground", plane, ground)
+    lines = []
+    for k in range(-N - 1, N + 1):
+        c = (k + 0.5) * P
+        lines.append(([(-(N + 1) * P, c), (LINE_X - 6, c)], 3.0))
+        if c < LINE_X - 6:
+            lines.append(([(c, -(N + 1) * P), (c, (N + 1) * P)], 3.0))
+    strip_mesh("Lanes", lines, 0.02, lane)
+    blk = box_mesh("Block", 12.0, 12.0, 1.0, [clay, cap_neon], cap=0.08)
+    seed = box_mesh("Seed", 13.0, 13.0, 1.0, [neon, neon])
+    g = SPEC["grow"]
+    cells = []
+    for i in range(-N, N + 1):
+        for j in range(-N, N + 1):
+            x, y = i * P, j * P
+            if x + 6 > LINE_X - 4 and SPEC.get("respect_line") is None:
+                pass
+            ring = max(abs(i), abs(j))
+            if ring == 0:
+                o = new_obj("Seed", seed)
+                o.location = (0, 0, 0)
+                o.scale = (1, 1, 16)
+                continue
+            h = 7 + rng.random() * 9
+            t = g["t0"] + ring * g["per_ring"] + rng.random() * g.get("jitter", 0.5)
+            o = new_obj(f"DC_{i}_{j}", blk)
+            o.location = (x, y, 0)
+            kf(o, "scale", t - 0.06, (0, 0, 0))
+            kf(o, "scale", t, (1, 1, 0.02))
+            kf(o, "scale", t + 0.9, (1, 1, h))
+            cells.append((i, j, o, h, t))
+            # the column that crosses the setback line gives way once the rule is drawn
+            if x + 6 > LINE_X - 30 and SPEC.get("rule"):
+                r = SPEC["rule"]
+                kf(o, "scale", r["t_retract"] + (j + N) * 0.04, (1, 1, h))
+                kf(o, "scale", r["t_retract"] + (j + N) * 0.04 + 0.8, (1, 1, 0.001))
+    # robot arms at the inner rings, switched on just before the blocks next to them rise
+    k = 0
+    for i in range(-2, 3):
+        for j in range(-2, 3):
+            ring = max(abs(i), abs(j))
+            if ring == 0 or (ring == 2 and (i + j) % 2):
+                continue
+            x, y = i * P + 8.5, j * P - 8.5
+            t = g["t0"] + ring * g["per_ring"] - 0.8
+            robot_arm(f"Arm{k}", (x, y, 0), math.atan2(-y, -x), t, k * 0.9, graph, neon)
+            k += 1
+    # homes beyond the line, with trees; the dashed neon setback line draws on
+    hm = house_mesh(clay_windows())
+    tm = tree_mesh(clay, mat("Crown", (0.90, 0.90, 0.89), 0.9))
+    for r_ in range(4):
+        for c in range(-9, 10):
+            o = new_obj("House", hm)
+            o.location = (LINE_X + 34 + r_ * 17 + rng.random() * 2, c * 14 + rng.random() * 2, 0)
+            o.rotation_euler = (0, 0, math.radians(90 if r_ % 2 else 0))
+    for c in range(-12, 13):
+        for xx in (LINE_X + 16, LINE_X + 22):
+            t_ = new_obj("Tree", tm)
+            t_.location = (xx + rng.random() * 2, c * 11 + rng.random() * 3, 0)
+    if SPEC.get("rule"):
+        r = SPEC["rule"]
+        lm = mat("RuleNeon", ORANGE, 0.4, emit=2.2, emit_color=ORANGE)
+        segs = [(sg, 2.2) for sg in dashes([(LINE_X, -(N + 2) * P), (LINE_X, (N + 2) * P)], dash=6, gap=4)]
+        ln = strip_mesh("Rule", segs, 0.0, lm)
+        ln.location = (0, 0, 0.3)
+        kf(ln, "scale", r["t_line"] - 0.05, (1, 0, 1))
+        kf(ln, "scale", r["t_line"] + 1.6, (1, 1, 1))
+        # screening trees grow where the retracted blocks were
+        for j in range(-N, N + 1):
+            for dx in (-6, 0, 6):
+                t_ = new_obj("Screen", tm)
+                t_.location = (6 * P + dx, j * P + rng.random() * 4 - 2, 0)
+                tt = r["t_retract"] + 1.0 + (j + N) * 0.04
+                kf(t_, "scale", tt - 0.02, (0, 0, 0))
+                kf(t_, "scale", tt + 0.6, (1.1, 1.1, 1.1))
+
 # ---------------------------------------------------------------- camera
 def camera():
     cam = bpy.data.cameras.new("Cam")
@@ -606,6 +879,9 @@ def anchors(d, cam_obj):
         elif a.get("of") == "zone":
             ps = [p for p in d["walk"] if p["zone"] == a["zone"] and p["kind"] == "frame"]
             names[a["name"]] = Vector((sum(p["x"] for p in ps) / len(ps), sum(p["y"] for p in ps) / len(ps), a.get("z", 1)))
+        elif a.get("of") == "object":
+            ob = bpy.data.objects[a["obj"]]
+            names[a["name"]] = (lambda ob=ob, dz=a.get("dz", 0): ob.matrix_world @ Vector((0, 0, dz)))
         elif a.get("of") == "site":
             s = next(s for s in d["sites"] if s["site"] == a["site"])
             names[a["name"]] = Vector((s["x"] * 0.01, s["y"] * 0.01, a.get("z", 15)))
@@ -615,7 +891,7 @@ def anchors(d, cam_obj):
         sc.frame_set(f)
         row = {}
         for n, v in names.items():
-            c = world_to_camera_view(sc, cam_obj, v)
+            c = world_to_camera_view(sc, cam_obj, v() if callable(v) else v)
             row[n] = [round(c.x * 1920, 1), round((1 - c.y) * 1080, 1), int(c.z > 0)]
         out["frames"].append(row)
     (OUT / "anchors.json").write_text(json.dumps(out), encoding="utf-8")
@@ -624,9 +900,14 @@ def anchors(d, cam_obj):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sc = reset()
-    d = json.loads((DATA / f"{SPEC['scene']}.json").read_text(encoding="utf-8"))
+    dpath = DATA / f"{SPEC['scene']}.json"
+    d = json.loads(dpath.read_text(encoding="utf-8")) if dpath.exists() else {}
     if SPEC["scene"] == "seoul":
         build_seoul(d)
+    elif SPEC["scene"] == "world":
+        build_world(d)
+    elif SPEC["scene"] == "forge":
+        build_forge()
     else:
         st = build_site(d)
         walk_layers(d, st)

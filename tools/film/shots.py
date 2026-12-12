@@ -9,7 +9,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 FILM = REPO / "outputs" / "film"
 durs = json.loads((FILM / "audio" / "durations.json").read_text(encoding="utf-8"))
-PAD = {"s01_seoul": 4.2, "s02_dive": 3.2, "s03_walk": 3.6, "s04_sam": 3.6, "s05_people": 3.4, "s06_rings": 3.0,
+PAD = {"i01_globe": 3.2, "i02_loop": 3.4, "i03_rules": 3.6, "s01_seoul": 6.08, "s02_dive": 3.2, "s03_walk": 3.6, "s04_sam": 3.6, "s05_people": 3.4, "s06_rings": 3.0,
        "s07_agent": 3.8, "s08_l05": 3.0, "s09_rank": 4.2, "s10_end": 4.5}
 LEAD = 0.6  # narration starts this long into its shot
 
@@ -31,6 +31,17 @@ site_anchors = [{"name": s, "of": "site", "site": s, "z": 33} for s in SITES]
 pt = lambda name, pid, z=2: {"name": name, "of": "point", "id": pid, "z": z}  # noqa: E731
 
 shots = {
+    "i01_globe": {"scene": "world", "hubs": {"t0": 0.8, "step": 0.11}, "arcs": {"t0": 3.2, "step": 0.09}, "spin": [55, -122],
+                  "anchors": [{"name": "seoul", "of": "object", "obj": "Hub_Seoul", "dz": 12.5}],
+                  "cam": [cam(0, [0, 0, 0], 720, 18, 0, 50), cam(dur("i01_globe"), [0, 0, 6], 600, 26, 0, 50)]},
+    "i02_loop": {"scene": "forge", "grow": {"t0": 1.2, "per_ring": 1.15, "jitter": 0.5},
+                 "anchors": [{"name": "seed", "xyz": [0, 0, 17]}, {"name": "arm", "xyz": [26.5, -9.5, 12]}],
+                 "cam": [cam(0, [0, 0, 6], 62, 22, 215, 40), cam(4.5, [0, 0, 6], 95, 28, 222, 40),
+                         cam(dur("i02_loop"), [10, 0, 0], 430, 46, 236, 40)]},
+    "i03_rules": {"scene": "forge", "grow": {"t0": 1.2, "per_ring": 1.15, "jitter": 0.5}, "shift": 0,
+                  "rule": {"t_line": 0, "t_retract": 0},
+                  "anchors": [{"name": "line", "xyz": [140, -40, 0.5]}, {"name": "homes", "xyz": [190, 30, 8]}],
+                  "cam": [cam(0, [10, 0, 0], 430, 46, 236, 40), cam(dur("i03_rules"), [118, 0, 0], 250, 40, 205, 40)]},
     "s01_seoul": {"scene": "seoul", "pins": {"t0": 1.6, "step": 0.22}, "anchors": site_anchors,
                   "cam": [cam(0, [0, 0, 0], 560, 62, 250, 45), cam(dur("s01_seoul"), [-30, 5, 0], 470, 55, 262, 45)]},
     "s02_dive": {"scene": "L19", "dc_glow": 0.55, "show_walk": False, "anchors": [{"name": "dc", "of": "dc_top", "dz": 6}],
@@ -60,6 +71,9 @@ shots = {
                 "cam": [cam(0, [-30, 5, 0], 500, 36, 276, 45), cam(dur("s10_end"), [-30, 5, 0], 520, 34, 282, 45)]},
 }
 
+# i03 continues i02's world: same seed, story time shifted; the rule appears early in i03
+shots["i03_rules"]["shift"] = dur("i02_loop")
+shots["i03_rules"]["rule"] = {"t_line": dur("i02_loop") + 1.4, "t_retract": dur("i02_loop") + 3.4}
 timeline, t = [], 0.0
 for sid, spec in shots.items():
     spec["dur"] = dur(sid)
